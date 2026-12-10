@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>stuttgart-things: offering maturity per axis, today and next target (December 2026)</title>
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="24" y="30" font-size="17" font-weight="600" fill="#191919">Offering maturity per axis: today and next target</text>
+<text x="24" y="50" font-size="12" fill="#666666">stuttgart-things, self-assessment December 2026 · levels 0–5 as defined on this page</text>
+<circle cx="460" cy="62" r="6" fill="#1b64be"/><text x="472" y="66" font-size="12" fill="#191919">Today</text>
+<circle cx="540" cy="62" r="6" fill="#ffffff" stroke="#1b64be" stroke-width="2.5"/><text x="552" y="66" font-size="12" fill="#191919">Next target</text>
+<line x1="190.0" y1="78" x2="190.0" y2="344" stroke="#e6e6e6" stroke-width="1"/>
+<text x="190.0" y="362" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="288.0" y1="78" x2="288.0" y2="344" stroke="#e6e6e6" stroke-width="1"/>
+<text x="288.0" y="362" font-size="12" fill="#666666" text-anchor="middle">1</text>
+<line x1="386.0" y1="78" x2="386.0" y2="344" stroke="#e6e6e6" stroke-width="1"/>
+<text x="386.0" y="362" font-size="12" fill="#666666" text-anchor="middle">2</text>
+<line x1="484.0" y1="78" x2="484.0" y2="344" stroke="#e6e6e6" stroke-width="1"/>
+<text x="484.0" y="362" font-size="12" fill="#666666" text-anchor="middle">3</text>
+<line x1="582.0" y1="78" x2="582.0" y2="344" stroke="#e6e6e6" stroke-width="1"/>
+<text x="582.0" y="362" font-size="12" fill="#666666" text-anchor="middle">4</text>
+<line x1="680.0" y1="78" x2="680.0" y2="344" stroke="#e6e6e6" stroke-width="1"/>
+<text x="680.0" y="362" font-size="12" fill="#666666" text-anchor="middle">5</text>
+<text x="190.0" y="377" font-size="10.5" fill="#666666" text-anchor="middle">ad hoc</text>
+<text x="288.0" y="377" font-size="10.5" fill="#666666" text-anchor="middle">gatekept</text>
+<text x="386.0" y="377" font-size="10.5" fill="#666666" text-anchor="middle">self-service</text>
+<text x="484.0" y="377" font-size="10.5" fill="#666666" text-anchor="middle">operated</text>
+<text x="582.0" y="377" font-size="10.5" fill="#666666" text-anchor="middle">contracted</text>
+<text x="680.0" y="377" font-size="10.5" fill="#666666" text-anchor="middle">product</text>
+<text x="176" y="101.0" font-size="13" fill="#191919" text-anchor="end">Ordering channel</text>
+<line x1="484.0" y1="97.0" x2="582.0" y2="97.0" stroke="#84b9f3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="582.0" cy="97.0" r="6.5" fill="#ffffff" stroke="#1b64be" stroke-width="2.5"><title>Ordering channel: next target level 4</title></circle>
+<circle cx="484.0" cy="97.0" r="7" fill="#1b64be" stroke="#ffffff" stroke-width="2"><title>Ordering channel: today level 3</title></circle>
+<text x="176" y="139.0" font-size="13" fill="#191919" text-anchor="end">Lifecycle</text>
+<line x1="484.0" y1="135.0" x2="582.0" y2="135.0" stroke="#84b9f3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="582.0" cy="135.0" r="6.5" fill="#ffffff" stroke="#1b64be" stroke-width="2.5"><title>Lifecycle: next target level 4</title></circle>
+<circle cx="484.0" cy="135.0" r="7" fill="#1b64be" stroke="#ffffff" stroke-width="2"><title>Lifecycle: today level 3</title></circle>
+<text x="176" y="177.0" font-size="13" fill="#191919" text-anchor="end">Access &amp; secrets</text>
+<line x1="386.0" y1="173.0" x2="582.0" y2="173.0" stroke="#84b9f3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="582.0" cy="173.0" r="6.5" fill="#ffffff" stroke="#1b64be" stroke-width="2.5"><title>Access &amp; secrets: next target level 4</title></circle>
+<circle cx="386.0" cy="173.0" r="7" fill="#1b64be" stroke="#ffffff" stroke-width="2"><title>Access &amp; secrets: today level 2</title></circle>
+<text x="176" y="215.0" font-size="13" fill="#191919" text-anchor="end">Contract</text>
+<line x1="288.0" y1="211.0" x2="484.0" y2="211.0" stroke="#84b9f3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="484.0" cy="211.0" r="6.5" fill="#ffffff" stroke="#1b64be" stroke-width="2.5"><title>Contract: next target level 3</title></circle>
+<circle cx="288.0" cy="211.0" r="7" fill="#1b64be" stroke="#ffffff" stroke-width="2"><title>Contract: today level 1</title></circle>
+<text x="176" y="253.0" font-size="13" fill="#191919" text-anchor="end">Approval &amp; governance</text>
+<line x1="484.0" y1="249.0" x2="582.0" y2="249.0" stroke="#84b9f3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="582.0" cy="249.0" r="6.5" fill="#ffffff" stroke="#1b64be" stroke-width="2.5"><title>Approval &amp; governance: next target level 4</title></circle>
+<circle cx="484.0" cy="249.0" r="7" fill="#1b64be" stroke="#ffffff" stroke-width="2"><title>Approval &amp; governance: today level 3</title></circle>
+<text x="176" y="291.0" font-size="13" fill="#191919" text-anchor="end">Measurement</text>
+<line x1="386.0" y1="287.0" x2="484.0" y2="287.0" stroke="#84b9f3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="484.0" cy="287.0" r="6.5" fill="#ffffff" stroke="#1b64be" stroke-width="2.5"><title>Measurement: next target level 3</title></circle>
+<circle cx="386.0" cy="287.0" r="7" fill="#1b64be" stroke="#ffffff" stroke-width="2"><title>Measurement: today level 2</title></circle>
+<text x="176" y="329.0" font-size="13" fill="#191919" text-anchor="end">Cost</text>
+<line x1="190.0" y1="325.0" x2="288.0" y2="325.0" stroke="#84b9f3" stroke-width="3" stroke-linecap="round"/>
+<circle cx="288.0" cy="325.0" r="6.5" fill="#ffffff" stroke="#1b64be" stroke-width="2.5"><title>Cost: next target level 1</title></circle>
+<circle cx="190.0" cy="325.0" r="7" fill="#1b64be" stroke="#ffffff" stroke-width="2"><title>Cost: today level 0</title></circle>
+<text x="24" y="406" font-size="11" fill="#666666">Self-assessment, not an audit. Next target = what open issues and ADR 0006 phase 1 would reach.</text>
+</svg>
