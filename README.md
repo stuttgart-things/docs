@@ -78,6 +78,12 @@
 | **[elastic][elastic]** | The Elastic Stack (ELK) for search, analysis and visualization of data in real time. |
 | **[minio][minio]** | MinIO is a high performance, distributed object storage system. |
 
+### /PLATFORM ENGINEERING
+
+| Name | Description |
+| :--- | :---------- |
+| **[platform-offering-maturity][platform-offering-maturity]** | Maturity model for orderable platform offerings: six levels, seven axes, criteria per cell, stuttgart-things self-assessment. |
+
 ### /DOCS & PRESENTATIONS
 
 | Name | Description |
@@ -115,6 +121,7 @@
 [linux]: https://github.com/stuttgart-things/docs/blob/main/linux.md
 [minio]: https://github.com/stuttgart-things/docs/blob/main/minio.md
 [packer]: https://github.com/stuttgart-things/docs/blob/main/packer.md
+[platform-offering-maturity]: https://github.com/stuttgart-things/docs/blob/main/platform-offering-maturity.md
 [proxmox]: https://github.com/stuttgart-things/docs/blob/main/proxmox.md
 [python]: https://github.com/stuttgart-things/docs/blob/main/python.md
 [rancher]: https://github.com/stuttgart-things/docs/blob/main/rancher.md
