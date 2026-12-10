@@ -1,6 +1,6 @@
 # Platform offering maturity
 
-How mature is a **single orderable offering** of an internal developer platform (a namespace, a bucket, a VM, a database)? This page proposes a maturity model for that question: six levels, seven axes, observable criteria per cell, and a self-assessment of stuttgart-things as a worked example.
+How mature is a **single orderable offering** of an internal developer platform (a namespace, a bucket, a VM, a database)? This page proposes a maturity model for that question: six levels, seven axes, observable criteria per cell, and a short example of how an assessment reads.
 
 It complements the platform-wide models (see [Prior art](#prior-art)). Those rate the platform organisation; this one rates what a user can order and what they can rely on afterwards.
 
@@ -50,27 +50,25 @@ A single level per offering hides too much. Rate each **axis** on its own: an or
 
 Level 0 is "nothing of this exists" on every axis and is left out of the table.
 
-## Worked example: stuttgart-things, December 2026
+## Example assessment
 
-![Offering maturity per axis: today and next target](attachments/platform-offering-maturity.svg)
+A fictional platform team offers namespaces, buckets and VMs through a portal. Rated per axis:
 
-The same data as a table, with the evidence:
+| Axis | Today | Evidence | Next target | What gets there |
+| :--- | :---: | :------- | :---------: | :-------------- |
+| Ordering channel | 3 | catalog in the portal, a CLI and an API on the same backend | 4 | ordering from chat or an assistant on the same API |
+| Lifecycle | 3 | status per order, teardown as a reviewed change | 4 | per-order lifetime with warning and extension |
+| Access and secrets | 2 | credentials sit where only the platform team can read them | 4 | a secret path per order, readable by the owner user or group |
+| Contract | 1 | usage hints, no stated promise | 3 | stage, lifetime, backup and sizes declared per offer and shown before ordering |
+| Approval and governance | 3 | roles per offer, routine changes merged automatically | 4 | approvals through the API, visible to the orderer |
+| Measurement | 2 | health of the target clusters, live status per order | 3 | SLOs per offer, shown in the order view |
+| Cost | 0 | not tracked | 1 | an owner label on every ordered resource |
 
-| Axis | Today | Evidence today | Next target | What gets there |
-| :--- | :---: | :------------- | :---------: | :-------------- |
-| Ordering channel | 3 | catalog via machinery-order-service for Backstage, `claims` and the UI; placement by the service (ADR 0005) | 4 | `claims mcp` (claims#158), suggest from free text (claim-machinery-api#146, machinery-order-service#80) |
-| Lifecycle | 3 | status, teardown as a delete-claim PR (ADR 0003), recover and adopt (ADR 0004); expiry only for test VMs | 4 | per-order lifetime, warning, extension (machinery-order-service#30); cluster retirement notice (ADR 0006) |
-| Access and secrets | 2 | keys in a Secret on the management cluster; developers with a view role cannot read them, so the platform team hands them out | 4 | Vault path per order for the owner (crossplane-configurations#593, #594); MinIO console per owner via ZITADEL (#595) |
-| Contract | 1 | usage text says how to use it; no stated promise | 3 | ADR 0006 phase 1: `spec.contract` per template, shown before ordering (machinery-order-service#84) |
-| Approval and governance | 3 | `orderRoles` per template and cluster; auto-merge rules; a human merges the rest | 4 | approval through the API (machinery-order-service#65, claims#152) |
-| Measurement | 2 | cluster health and capabilities; live status of each ordered XR through machinery | 3 | SLOs per offer, reported in the order view |
-| Cost | 0 | not tracked | 1 | owner label on every ordered resource as the base for showback |
-
-The biggest gaps are **contract** and **access and secrets**: ordering is easy, but what the user may rely on, and how they reach their own secrets, is not yet stated. That is the typical shape of a platform that built level 2 first.
+The biggest gaps are **contract** and **access and secrets**: ordering is easy, but what the user may rely on, and how they reach their own secrets, is not stated. That is the typical shape of a platform that built level 2 first.
 
 ## Using the model
 
-**As an assessment.** Rate each axis against the criteria, not against the self-image: "do we have it" means someone can show it. Plot the result per axis, as above; a single number per organisation hides the gaps.
+**As an assessment.** Rate each axis against the criteria, not against the self-image: "do we have it" means someone can show it. Plot or tabulate the result per axis, today and target side by side; a single number per organisation hides the gaps.
 
 **As a roadmap.** Pick a target per axis, not one global level.
 
@@ -91,7 +89,7 @@ The biggest gaps are **contract** and **access and secrets**: ordering is easy, 
 
 ## The contract behind level 4
 
-For stuttgart-things the contract is drafted in [ADR 0006](https://github.com/stuttgart-things/machinery-order-service/pull/85) of machinery-order-service: every template states `stage`, `lifetime` (with `boundTo: cluster`), `backup`, `sizes`, `access` and `teardown`; the target cluster adds its own `lifecycle` and `retiresAt`; the effective contract is shown before ordering and stored with the order. `none` is a valid answer, silence is not.
+A contract does not need to be elaborate to count. One way to write it down, as drafted in [ADR 0006](https://github.com/stuttgart-things/machinery-order-service/pull/85) of machinery-order-service: every template states `stage`, `lifetime` (with `boundTo: cluster`), `backup`, `sizes`, `access` and `teardown`; the target cluster adds its own `lifecycle` and `retiresAt`; the effective contract is shown before ordering and stored with the order. `none` is a valid answer, silence is not.
 
 Stages give the fields a shared meaning:
 
@@ -112,12 +110,6 @@ Stages give the fields a shared meaning:
 - **FinOps**: show costs first, charge them only once the numbers are undisputed; owner labels set by the template as the base. <https://finopsschool.com/blog/chargeback/>
 - ITIL service catalogue and service level management, and the "X-as-a-Service" interaction mode of Team Topologies, as the older framing of "orderable, with a stated service level".
 
-## Related in stuttgart-things
+## Applying it in stuttgart-things
 
-| Topic | Where |
-| :---- | :---- |
-| Product contract (ADR 0006) | machinery-order-service#84, #85 |
-| Usage texts for users and the platform | machinery-order-service#82 |
-| Secrets and access per owner | crossplane-configurations#593, #594, #595 |
-| MCP and natural-language ordering | claims#159 |
-| Self-service hardening | machinery-order-service#62 |
+stuttgart-things keeps its own self-assessment against this model with the machinery documentation, next to the internal evidence and issues it cites. The product contract that level 4 of the contract axis asks for is drafted in [ADR 0006](https://github.com/stuttgart-things/machinery-order-service/pull/85) (tracking: [machinery-order-service#84](https://github.com/stuttgart-things/machinery-order-service/issues/84)).
