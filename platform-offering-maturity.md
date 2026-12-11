@@ -1,6 +1,6 @@
 # Platform offering maturity
 
-How mature is a **single orderable offering** of an internal developer platform (a namespace, a bucket, a VM, a database)? This page proposes a maturity model for that question: six levels, seven axes, observable criteria per cell, and a short example of how an assessment reads.
+How mature is a **single orderable offering** of an internal developer platform (a namespace, a bucket, a VM, a database)? This page proposes a maturity model for that question: six levels, seven axes, observable criteria per cell, a classification of the provisioning mode that caps how far an offering can go, and a short example of how an assessment reads.
 
 It complements the platform-wide models (see [Prior art](#prior-art)). Those rate the platform organisation; this one rates what a user can order and what they can rely on afterwards.
 
@@ -50,9 +50,41 @@ A single level per offering hides too much. Rate each **axis** on its own: an or
 
 Level 0 is "nothing of this exists" on every axis and is left out of the table.
 
+## Provisioning mode
+
+The levels and axes rate what a user experiences. They do not show **who does the work after the order**, and that decides how far an offering can go. Many organisations call "platform engineering" what is in fact a generated repository with Terraform code that the team runs on its own: self-service on the way in, and the team alone afterwards.
+
+Classify the provisioning mode of each offering first:
+
+| Mode | Example | Who runs it | Who holds state and credentials | Link to the platform afterwards |
+| :--- | :------ | :---------- | :------------------------------ | :------------------------------ |
+| **A · Guidance** | wiki page, module registry | the team | the team | none |
+| **B · Scaffold and hand over** | portal template creates a repository with IaC code | the team | the team | none; each copy is a fork and drifts |
+| **C · Maintained inheritance** | versioned modules referenced, not copied; update PRs sent to every repository | the team | the team | the platform proposes updates, the team applies them |
+| **D · Ordered, team executes** | an order opens a PR in the team's repository, the team's pipeline applies it | the team's pipeline | the team | the platform knows the order, not the running state |
+| **E · Ordered, platform executes** | an order is reconciled by the platform's control plane (GitOps, Crossplane, Kratix, a cloud API) | the platform | the platform | continuous: status, drift, upgrade, teardown |
+
+A–C are often a good choice: for code the team owns anyway, for rare or very team-specific resources, or as the first step. D and E are a different offer: the platform takes the operating responsibility. Seen as a split of work, A–C shift the work left onto the team, E shifts it down into the platform.
+
+**The test that separates E from the rest:** can the platform update or remove every instance of an offering without any team acting? If not, the platform does not own the running thing.
+
+**The mode caps the levels.** In modes A–C the platform owns nothing once the order is done, so it can neither show a status nor promise a lifetime or a backup:
+
+| Mode | Reachable on lifecycle, access and secrets, contract, measurement | Why |
+| :--- | :---------------------------------------------------------------- | :-- |
+| A | 1 | the result depends on the team that follows the guidance |
+| B | 2 | self-service on the way in; afterwards the copy is the team's |
+| C | 2, partly 3 | updates reach the team, but applying them and the running state stay with the team |
+| D | 3 | the platform can follow the order; what runs is still applied by the team |
+| E | 5 | the platform runs it, so it can operate, promise and measure it |
+
+Ordering channel, approval and cost are not capped this way: a scaffold can be ordered through a good catalog with role checks. That is exactly why mode B looks mature in a demo and an assessment that does not state the mode overrates it.
+
+**Moving between modes.** From B, the usual path is C (stop copying, start referencing; fleet-wide update PRs) and then E for the offerings where operating them centrally pays off. Stating the mode per offering in the catalog makes the difference visible to users: "you get a repository and run it" and "we run it for you" are both legitimate offers, but not the same one.
+
 ## Example assessment
 
-A fictional platform team offers namespaces, buckets and VMs through a portal. Rated per axis:
+A fictional platform team offers namespaces, buckets and VMs through a portal, all in mode E (ordered, the platform executes). Rated per axis:
 
 | Axis | Today | Evidence | Next target | What gets there |
 | :--- | :---: | :------- | :---------: | :-------------- |
@@ -68,7 +100,7 @@ The biggest gaps are **contract** and **access and secrets**: ordering is easy, 
 
 ## Using the model
 
-**As an assessment.** Rate each axis against the criteria, not against the self-image: "do we have it" means someone can show it. Plot or tabulate the result per axis, today and target side by side; a single number per organisation hides the gaps.
+**As an assessment.** State the provisioning mode of the offering first, then rate each axis against the criteria, not against the self-image: "do we have it" means someone can show it. Plot or tabulate the result per axis, today and target side by side; a single number per organisation hides the gaps.
 
 **As a roadmap.** Pick a target per axis, not one global level.
 
@@ -110,6 +142,12 @@ Stages give the fields a shared meaning:
 - **FinOps**: show costs first, charge them only once the numbers are undisputed; owner labels set by the template as the base. <https://finopsschool.com/blog/chargeback/>
 - ITIL service catalogue and service level management, and the "X-as-a-Service" interaction mode of Team Topologies, as the older framing of "orderable, with a stated service level".
 
+- **Shift down** (Google): move operational work from developers into the platform instead of shifting it left onto them; the terms used for modes A–C vs. E. <https://cloud.google.com/blog/products/application-development/richard-seroter-on-shifting-down-vs-shifting-left>
+- **AWS Proton provisioning methods**: AWS-managed (the service runs CloudFormation) vs. self-managed (the service opens a PR with Terraform in the customer's repository and the customer's pipeline applies it); modes E and D side by side in one product. <https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html>
+- **Template drift**: scaffolder templates are a day-0 tool, each generated repository becomes a fork; remedies are versioned templates and update channels. <https://appscale.blog/en/blog/golden-path-template-drift-lifecycle-scaffolded-services-update-propagation-2026>, <https://dev.to/roadie/backstage-adoption-the-day-2-problem-1gfo>
+- **Fleet management at Spotify**: golden paths plus fleet-wide automated PRs (Fleetshift) to keep copies current; mode C at scale. <https://engineering.atspotify.com/2023/4/spotifys-shift-to-a-fleet-first-mindset-part-1>
+- **Team Topologies** interaction modes: X-as-a-Service (mode E) vs. facilitating (closer to A–C).
+
 ## Applying it in stuttgart-things
 
-stuttgart-things keeps its own self-assessment against this model with the machinery documentation, next to the internal evidence and issues it cites. The product contract that level 4 of the contract axis asks for is drafted in [ADR 0006](https://github.com/stuttgart-things/machinery-order-service/pull/85) (tracking: [machinery-order-service#84](https://github.com/stuttgart-things/machinery-order-service/issues/84)).
+stuttgart-things provides its offerings in mode E: an order becomes a PR in the platform's fleet repository, and Flux and Crossplane reconcile it. It keeps its own self-assessment against this model with the machinery documentation, next to the internal evidence and issues it cites. The product contract that level 4 of the contract axis asks for is drafted in [ADR 0006](https://github.com/stuttgart-things/machinery-order-service/pull/85) (tracking: [machinery-order-service#84](https://github.com/stuttgart-things/machinery-order-service/issues/84)).
