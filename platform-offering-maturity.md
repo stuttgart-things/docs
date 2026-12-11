@@ -1,6 +1,6 @@
 # Platform offering maturity
 
-How mature is a **single orderable offering** of an internal developer platform (a namespace, a bucket, a VM, a database)? This page proposes a maturity model for that question: six levels, seven axes, observable criteria per cell, a classification of the provisioning mode that caps how far an offering can go, and a short example of how an assessment reads.
+How mature is a **single orderable offering** of an internal developer platform (a namespace, a bucket, a VM, a database)? This page proposes a maturity model for that question: six levels, seven axes, observable criteria per cell, a classification of the provisioning mode that caps how far an offering can go, how golden and silver paths fit in, and a short example of how an assessment reads.
 
 It complements the platform-wide models (see [Prior art](#prior-art)). Those rate the platform organisation; this one rates what a user can order and what they can rely on afterwards.
 
@@ -82,6 +82,25 @@ Ordering channel, approval and cost are not capped this way: a scaffold can be o
 
 **Moving between modes.** From B, the usual path is C (stop copying, start referencing; fleet-wide update PRs) and then E for the offerings where operating them centrally pays off. Stating the mode per offering in the catalog makes the difference visible to users: "you get a repository and run it" and "we run it for you" are both legitimate offers, but not the same one.
 
+## Golden and silver paths
+
+"Golden path" (Spotify; Netflix says "paved road") names the opinionated, supported way to do something. It is a recommendation, not a rule: leaving it is allowed, and whoever leaves it carries the extra work. "Silver path" has no fixed meaning; it is used for a supported route with less comfort or a smaller promise, or as a tier in a gold/silver/bronze scheme.
+
+**The path tier and the provisioning mode answer different questions.** The tier says how strongly a route is recommended and supported; the mode says who does the work after the order. They combine freely, and that is the source of confusion: Spotify's own golden paths are documentation and portal templates, that is mode B, and fleet-wide update PRs came later to reach mode C. An organisation that calls a generated Terraform repository its golden path is right that it is the recommended route, and it is still mode B.
+
+**A tier becomes checkable once it is tied to the contract.** Then "golden" stops being a label and states how much the platform promises:
+
+| Path | Means | Typical mode | Contract |
+| :--- | :---- | :----------- | :------- |
+| **Golden** | recommended, fully supported, the platform carries updates | E; for code the team owns, B or C | the full promise of the offer (for example stage `team`) |
+| **Silver** | supported, with a reduced promise or more work for the team | C, D, or E run once | reduced, and stated as such |
+| **Off-path** | allowed, at the team's own risk | A, or the team's own | none |
+
+Two consequences:
+
+- **State the tier with the offer, next to the mode and the contract.** A catalog that shows "golden, we run it, lifetime as long as the cluster" says more than a gold badge.
+- **Silver is a phase, not a home.** A silver route is either on its way to golden or on its way out. Name which, and by when; otherwise the platform supports two routes for the same need indefinitely.
+
 ## Example assessment
 
 A fictional platform team offers namespaces, buckets and VMs through a portal, all in mode E (ordered, the platform executes). Rated per axis:
@@ -146,6 +165,7 @@ Stages give the fields a shared meaning:
 - **AWS Proton provisioning methods**: AWS-managed (the service runs CloudFormation) vs. self-managed (the service opens a PR with Terraform in the customer's repository and the customer's pipeline applies it); modes E and D side by side in one product. <https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html>
 - **Template drift**: scaffolder templates are a day-0 tool, each generated repository becomes a fork; remedies are versioned templates and update channels. <https://appscale.blog/en/blog/golden-path-template-drift-lifecycle-scaffolded-services-update-propagation-2026>, <https://dev.to/roadie/backstage-adoption-the-day-2-problem-1gfo>
 - **Fleet management at Spotify**: golden paths plus fleet-wide automated PRs (Fleetshift) to keep copies current; mode C at scale. <https://engineering.atspotify.com/2023/4/spotifys-shift-to-a-fleet-first-mindset-part-1>
+- **Golden paths** (Spotify): the "opinionated and supported" path to build something, optional, hosted in Backstage. <https://engineering.atspotify.com/2020/8/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem>; on designing them: <https://www.redhat.com/en/blog/designing-golden-paths>
 - **Team Topologies** interaction modes: X-as-a-Service (mode E) vs. facilitating (closer to A–C).
 
 ## Applying it in stuttgart-things
