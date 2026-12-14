@@ -1,0 +1,438 @@
+/* Veeam Kasten Deep Dive — global theme tokens (Basis: python-netzwerk-Deck).
+   Pure CSS. All layouts read from these custom properties. */
+
+/* Slow fade-in for v-click reveals.
+   Hidden state is fully transparent; on reveal, fade over 700ms with a slight rise. */
+.slidev-vclick-target {
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.slidev-vclick-hidden {
+  opacity: 0 !important;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+:root {
+  /* Kasten-Palette — Grün als Haupt-Akzent, Amber als Signal-Zweitfarbe.
+     --accent        : dunkles Grün, lesbar auf hellem Hintergrund
+     --accent-bright : helles Grün, für dunkle Flächen (Cover/deep)
+     --accent-yellow : Amber, nur auf dunklen Flächen einsetzen
+     --ocp           : OpenShift-Rot – AUSSCHLIESSLICH für OpenShift-Markierungen (<Ocp />) */
+  --accent: #00813a;
+  --accent-soft: rgba(0, 129, 58, 0.18);
+  --accent-bright: #2fd67a;
+  --accent-yellow: #f5b400;
+  --ocp: #ee0000;
+
+  --bg: #f7f6f3;
+  --bg-deep: #0f2420;
+
+  --fg: #111322;
+  --fg-muted: rgba(17, 19, 34, 0.72);
+  --fg-faint: rgba(17, 19, 34, 0.48);
+
+  --rule: rgba(17, 19, 34, 0.12);
+  --rule-strong: rgba(17, 19, 34, 0.28);
+  --grid-line: rgba(255, 255, 255, 0.06);
+
+  --surface: rgba(17, 19, 34, 0.04);
+  --surface-accent: rgba(0, 129, 58, 0.08);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Sections rendered against --bg-deep need light foregrounds. */
+.deep,
+.slidev-layout.deep {
+  --accent: var(--accent-bright);
+  --fg: #f1f3fb;
+  --fg-muted: rgba(241, 243, 251, 0.74);
+  --fg-faint: rgba(241, 243, 251, 0.50);
+  --rule: rgba(241, 243, 251, 0.14);
+  --rule-strong: rgba(241, 243, 251, 0.30);
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-accent: rgba(47, 214, 122, 0.18);
+  background: var(--bg-deep);
+  color: var(--fg);
+}
+
+.slidev-layout {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 100px 110px 90px;
+}
+
+.slidev-layout h1 {
+  font-size: 72px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+.slidev-layout h2 {
+  font-size: 40px;
+  font-weight: 600;
+  margin: 0;
+}
+.slidev-layout p { margin: 0; line-height: 1.4; text-wrap: pretty; color: var(--fg-muted); font-size: 32px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.mono { font-family: var(--font-mono); }
+
+.muted { color: var(--fg-muted); }
+.faint { color: var(--fg-faint); }
+.accent { color: var(--accent); }
+
+.rule-top    { border-top: 1px solid var(--rule); }
+.rule-top-2  { border-top: 2px solid var(--accent); }
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.surface-accent {
+  background: var(--surface-accent);
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+}
+
+.card-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent);
+  padding-bottom: 1px;
+  word-break: break-all;
+}
+.card-link:hover { color: var(--fg); border-bottom-color: var(--fg); }
+
+.slide-meta {
+  position: absolute;
+  left: 110px; right: 110px; bottom: 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-mono); font-size: 18px;
+  color: var(--fg-faint); letter-spacing: 0.06em;
+}
+
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+
+pre, code { font-family: var(--font-mono); }
+.slidev-code {
+  background: var(--bg-deep) !important;
+  border: 1px solid var(--rule);
+  border-left: 3px solid rgba(47, 214, 122, 0.55);
+  border-radius: 12px;
+  padding: 28px !important;
+  font-size: 22px !important;
+  line-height: 1.5 !important;
+}
+
+/* Hide Slidev's auto-injected TOC and any related nav chrome. */
+.slidev-toc,
+.slidev-toc-button,
+.slidev-toc-list,
+.slidev-toc-item,
+[class*="slidev-toc"] {
+  display: none !important;
+}
+
+/* Hide NavControls hover bar + QuickOverview overlay. */
+#page-root > div > div.absolute.bottom-0.left-0,
+body > div.fixed.left-0.right-0.top-0.z-20 {
+  display: none !important;
+}
+
+/* ================================================================
+   PATCHES â€” paste after your existing theme CSS
+   Three fixes:
+     1. Agenda fits all 11 rows on one slide
+     2. Accent color (your --accent purple) becomes visible
+     3. Dark cover with grid pattern is restored
+   ================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. AGENDA â€” tight rows, controlled header
+   Apply with:  --- layout: default class: 'slide-agenda' ---
+   ---------------------------------------------------------------- */
+
+.slide-agenda { padding: 70px 110px 60px !important; }
+
+.slide-agenda h1     { font-size: 56px; margin-bottom: 14px; }
+.slide-agenda .lede  {
+  font-size: 22px; line-height: 1.35; color: var(--fg-faint);
+  max-width: 70ch; margin: 0 0 32px 0;
+}
+
+.agenda {
+  width: 100%; border-collapse: collapse; font-family: var(--font-sans);
+}
+.agenda tr            { border-top: 1px solid var(--rule); }
+.agenda tr:last-child { border-bottom: 1px solid var(--rule); }
+.agenda td            { padding: 14px 18px 14px 0; vertical-align: middle; }
+
+.agenda .t-slot-num {
+  width: 80px; font-family: var(--font-mono);
+  font-size: 14px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent);
+}
+.agenda tr.is-break .t-slot-num { color: var(--fg-faint); }
+
+.agenda .t-time {
+  width: 16%; font-family: var(--font-mono);
+  font-size: 18px; color: var(--fg); letter-spacing: 0.02em;
+}
+.agenda .t-arrow {
+  width: 36px; font-family: var(--font-mono);
+  font-size: 24px; color: var(--accent); font-weight: 500;
+}
+.agenda .t-slot {
+  font-size: 22px; font-weight: 500; color: var(--fg);
+}
+.agenda .t-meta {
+  width: 22%; text-align: right;
+  font-family: var(--font-mono); font-size: 16px; color: var(--fg-muted);
+}
+.agenda tr.is-break .t-time,
+.agenda tr.is-break .t-slot { color: var(--fg-faint); font-weight: 400; }
+
+/* Agenda-Slot ist klickbar — Link führt zum Section-Divider des Slots */
+.agenda .t-slot a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--rule-strong);
+  padding-bottom: 1px;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.agenda .t-slot a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------------
+   2. ACCENT COLOR â€” make --accent actually visible
+   ---------------------------------------------------------------- */
+
+/* Page label with leading accent bar â€” small but signals everywhere */
+.page-label {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: var(--font-mono); font-size: 22px;
+  color: var(--fg); margin-bottom: 24px;
+}
+.page-label::before {
+  content: ''; width: 44px; height: 3px; border-radius: 1px;
+  background: linear-gradient(90deg, var(--accent) 60%, var(--accent-yellow) 60%);
+  display: block;
+}
+
+/* Headline accent â€” wrap a word in <span class="accent"> in the h1 */
+.slidev-layout h1 .accent { color: var(--accent); }
+
+/* Trailing period dot in headlines as accent â€” wrap in <span class="dot">.</span> */
+.slidev-layout h1 .dot { color: var(--accent); }
+
+/* Auf dunklen Flaechen (Cover, Section-Divider) ist der Punkt amber - Zweitfarbe */
+.deep h1 .dot { color: var(--accent-yellow); }
+
+/* Mantra / "Merke" callout â€” accent border + tinted surface */
+.mantra {
+  margin-top: 28px;
+  padding: 18px 24px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-accent);
+  border-radius: 0 8px 8px 0;
+}
+.mantra .label {
+  font-family: var(--font-mono); font-size: 16px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 6px;
+}
+.mantra .text {
+  font-size: 22px; line-height: 1.4; color: var(--fg); font-weight: 500;
+}
+
+/* Speaker-bar — wer redet gerade. Aktiver Sprecher mit Pulse-Dot. */
+/* Mapping table â€” accent column headers */
+.mapping              { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mapping thead th     {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); text-align: left;
+  padding: 0 18px 12px 0; border-bottom: 1px solid var(--rule);
+}
+.mapping tbody td     {
+  padding: 16px 18px 16px 0; border-bottom: 1px solid var(--rule);
+  vertical-align: top; font-size: 18px; line-height: 1.4;
+}
+.mapping td.col-crossplane { width: 26%; font-family: var(--font-mono); font-weight: 500; font-size: 18px; }
+
+/* Mapping-Tabelle Link-Style — Term-Name verlinkt auf Concept-Snippet im Anhang */
+.mapping .concept-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--rule-strong);
+  padding-bottom: 1px;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.mapping .concept-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  cursor: pointer;
+}
+.mapping td.col-grill      { width: 22%; color: var(--fg-muted); font-style: italic; }
+.mapping td.col-what       { width: 52%; }
+.mapping code              {
+  font-family: var(--font-mono); font-size: 16px;
+  background: var(--surface); padding: 2px 6px; border-radius: 3px;
+}
+
+/* Card numbers / arrows */
+.card .num                              { color: var(--accent); }
+.card-row .card + .card::before          { color: var(--accent); }
+
+
+/* ----------------------------------------------------------------
+   3. DARK COVER — navy + grid hero
+   Apply with:  --- layout: cover class: 'slide-cover' ---
+   ---------------------------------------------------------------- */
+
+.slide-cover,
+.slidev-layout.slide-cover {
+  --accent: var(--accent-bright);
+  padding: 0 !important;
+  background: var(--bg-deep) !important;
+  color: #f1f3fb;
+}
+
+.slide-cover .topline {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-mono); font-size: 18px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(241, 243, 251, 0.6);
+}
+.slide-cover .topline::before {
+  content: '';
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: radial-gradient(circle, var(--accent) 35%, transparent 45%);
+}
+
+.slide-cover .kicker {
+  position: relative; z-index: 1;
+  font-family: var(--font-mono); font-size: 22px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent);
+  margin-top: auto; margin-bottom: 40px;
+}
+
+.slide-cover h1 {
+  position: relative; z-index: 1;
+  font-size: 104px !important; font-weight: 700;
+  line-height: 1.25 !important; letter-spacing: 0.005em;
+  color: #ffffff; margin: 0 0 44px 0 !important;
+  max-width: 22ch;
+  word-spacing: 0.05em;
+  text-wrap: balance;
+}
+.slide-cover h1 .accent { color: var(--accent); }
+.slide-cover h1 .dot    { color: var(--accent-yellow); }
+.slide-cover .kicker    { color: var(--accent-yellow); }
+
+.slide-cover .sub {
+  position: relative; z-index: 1;
+  font-size: 28px !important; line-height: 1.5 !important;
+  color: rgba(241, 243, 251, 0.7) !important;
+  max-width: 60ch; margin: 0 !important;
+}
+
+.slide-cover .slide-meta { color: rgba(241, 243, 251, 0.5); z-index: 1; }
+
+
+
+/* ================================================================
+   KASTEN-ERGÄNZUNGEN
+   ================================================================ */
+
+/* Kompakte Bullets unter Code-Snippets (Stolperfallen / Best Practices) */
+.slidev-layout ul.tips,
+.slidev-layout .tips ul {
+  margin: 20px 0 0 0; padding: 0; list-style: none;
+  display: grid; gap: 10px;
+}
+.slidev-layout .tips li {
+  font-size: 22px; line-height: 1.4; color: var(--fg);
+  padding-left: 26px; position: relative;
+}
+.slidev-layout .tips li::before {
+  content: '→'; position: absolute; left: 0;
+  color: var(--accent); font-family: var(--font-mono); font-weight: 600;
+}
+.slidev-layout .tips code {
+  font-family: var(--font-mono); font-size: 19px;
+  background: var(--surface); padding: 1px 6px; border-radius: 3px;
+}
+
+/* OpenShift-Markierung: Badge (Komponente <Ocp />) + optionaler Folienrahmen */
+.ocp-badge {
+  display: inline-block; vertical-align: middle;
+  margin-left: 14px; padding: 4px 12px; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 16px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: #fff; background: var(--ocp); line-height: 1.3;
+}
+.slidev-layout h1 .ocp-badge { font-size: 20px; transform: translateY(-8px); }
+.is-ocp.slidev-layout { box-shadow: inset 6px 0 0 var(--ocp); }
+
+/* Mapping-Tabelle K8s vs. OpenShift */
+.mapping td.col-aspect { width: 18%; font-family: var(--font-mono); font-weight: 500; font-size: 17px; }
+.mapping td.col-k8s    { width: 34%; }
+.mapping td.col-ocp    { width: 38%; }
+.mapping td.col-topic  { width: 10%; font-family: var(--font-mono); color: var(--fg-faint); text-align: right; }
+.mapping th.th-ocp     { color: var(--ocp) !important; }
+
+/* Mermaid-Diagramme mittig */
+.slidev-layout .mermaid { display: flex; justify-content: center; }
+
+/* Code-Größe: Slidev setzt die Schrift am inneren <code>/Magic-Move-Container – dort überschreiben */
+.slidev-layout .slidev-code,
+.slidev-layout .slidev-code code,
+.slidev-layout .slidev-code-magic-move,
+.slidev-layout .shiki-magic-move-container {
+  font-size: 22px !important;
+  line-height: 1.5 !important;
+}
+
+/* Abschlussfolie: Link-Liste auf dunklem Cover */
+.slide-cover .cover-links {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: max-content 1fr; gap: 10px 40px;
+  margin: 48px 0 64px 0; font-size: 24px; color: rgba(241, 243, 251, 0.75);
+}
+.slide-cover .cover-links code {
+  font-family: var(--font-mono); font-size: 22px; color: var(--accent);
+  background: transparent; padding: 0;
+}
