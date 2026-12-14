@@ -19,7 +19,7 @@ Pro Thema ein lauffähiges Snippet und die Stolperfallen dazu. Hintergründe und
   <tr><td class="t-slot-num">03</td><td class="t-arrow">→</td><td class="t-slot"><a href="/16">Export &amp; Datamover</a></td><td class="t-meta">Block-Mode · <Ocp label="ODF" /></td></tr>
   <tr><td class="t-slot-num">04</td><td class="t-arrow">→</td><td class="t-slot"><a href="/20">Policies &amp; Policy-as-Code</a></td><td class="t-meta">Presets · GitOps · Admission</td></tr>
   <tr><td class="t-slot-num">05</td><td class="t-arrow">→</td><td class="t-slot"><a href="/26">Kanister &amp; Blueprints</a></td><td class="t-meta">Hooks · kando · Lifecycle</td></tr>
-  <tr><td class="t-slot-num">06</td><td class="t-arrow">→</td><td class="t-slot">BlueprintBinding</td><td class="t-meta"></td></tr>
+  <tr><td class="t-slot-num">06</td><td class="t-arrow">→</td><td class="t-slot"><a href="/30">BlueprintBindings</a></td><td class="t-meta">Selektoren · Vorrang · Operator-CRs</td></tr>
   <tr><td class="t-slot-num">07</td><td class="t-arrow">→</td><td class="t-slot">Restore &amp; RestorePoints</td><td class="t-meta">Cross-NS · Cross-Cluster</td></tr>
   <tr><td class="t-slot-num">08</td><td class="t-arrow">→</td><td class="t-slot">Transforms</td><td class="t-meta"><Ocp label="Routes · ImageStreams" /></td></tr>
   <tr><td class="t-slot-num">09</td><td class="t-arrow">→</td><td class="t-slot">Disaster Recovery &amp; Multi-Cluster</td><td class="t-meta">K10 DR</td></tr>

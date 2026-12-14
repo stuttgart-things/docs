@@ -167,3 +167,15 @@ src: ./slides/en/52_logische-backups.md
 ---
 src: ./slides/en/53_blueprint-lifecycle.md
 ---
+
+---
+src: ./slides/en/60_section-bindings.md
+---
+
+---
+src: ./slides/en/61_binding-selektoren.md
+---
+
+---
+src: ./slides/en/62_binding-operator.md
+---
