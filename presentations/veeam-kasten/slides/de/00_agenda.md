@@ -7,7 +7,7 @@ meta: 'Technical Deep Dive · Veeam Kasten'
 
 <div class="page-label">00 · Agenda</div>
 
-# Zehn Themen, <span class="accent">Praxis</span> statt Grundlagen<span class="dot">.</span>
+# Elf Themen, <span class="accent">Praxis</span> statt Grundlagen<span class="dot">.</span>
 
 <p class="lede">
 Pro Thema ein lauffähiges Snippet und die Stolperfallen dazu. Hintergründe und Doku-Links stehen in den Speaker Notes.
@@ -24,10 +24,11 @@ Pro Thema ein lauffähiges Snippet und die Stolperfallen dazu. Hintergründe und
   <tr><td class="t-slot-num">08</td><td class="t-arrow">→</td><td class="t-slot"><a href="/37">Transforms</a></td><td class="t-meta">StorageClass · Registry · <Ocp label="Routes" /></td></tr>
   <tr><td class="t-slot-num">09</td><td class="t-arrow">→</td><td class="t-slot"><a href="/40">Disaster Recovery &amp; Multi-Cluster</a></td><td class="t-meta">KDR · Restore · Import</td></tr>
   <tr><td class="t-slot-num">10</td><td class="t-arrow">→</td><td class="t-slot"><a href="/44">Betrieb: Monitoring, Reports, Troubleshooting</a></td><td class="t-meta">Prometheus · <Ocp label="UWM" /> · Debug</td></tr>
+  <tr><td class="t-slot-num">11</td><td class="t-arrow">→</td><td class="t-slot"><a href="/49">Praxis-Szenarien Schritt für Schritt</a></td><td class="t-meta">Granular · PostgreSQL · Vault</td></tr>
 </tbody></table>
 
 <!--
-Ablauf: pro Thema 1–3 Folien, jeweils ein Snippet + Stolperfallen.
+Ablauf: pro Thema 1–3 Folien, jeweils ein Snippet + Stolperfallen. Thema 11 führt vier getestete Szenarien Schritt für Schritt vor.
 Rote Badges = OpenShift-spezifische Anteile; die Kapitel selbst sind generisch.
 Jede Zeile verlinkt auf die Section-Folie des Themas.
 -->

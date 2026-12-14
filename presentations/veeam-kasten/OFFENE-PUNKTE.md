@@ -17,6 +17,7 @@ Die Liste sammelt alle Stellen, die in den Speaker Notes mit „⚠️ prüfen�
 | 25 | `45_gitops-flux.md` | Flux ≥ 2.5 für `healthCheckExprs` | `flux version` |
 | 28 | `52_logische-backups.md` | Passender kanister-tools-Tag zur Kasten-Version | Kasten-Version, Tag im Kanister-Repo |
 | 46 | `102_ocp-alerts.md` | Ist ACM/MCO im Einsatz? Ohne ACM reicht nach eigener Ableitung `alertmanager.enabled: true` im UWM | `oc get multiclusterobservability -A` |
+| 54, 56 | `125_s3-postgres-ablauf.md`, `127_s4-vault-warum.md` | Wie betreibt der Kunde PostgreSQL und Vault (Image, Operator, Helm-Chart, Auto-Unseal)? Secret-Keys und Service-Namen im Blueprint hängen davon ab | `oc get pods -A -o jsonpath='{..image}' \| tr ' ' '\n' \| grep -E 'postgres\|vault' \| sort -u` |
 
 ## B. Im Test-/Kundencluster verifizieren (Kasten-Verhalten)
 
@@ -36,3 +37,8 @@ Die Liste sammelt alle Stellen, die in den Speaker Notes mit „⚠️ prüfen�
 | 45 | `101_metriken.md` | Label-Name `state` bei `compliance_count` (dokumentiert nur für `mc_compliance_count`) | `compliance_count` im Kasten-Prometheus abfragen |
 | 47 | `103_reports.md` | Name der Report-Policy, die das Dashboard anlegt, und Validierung ohne `selector` | „Enable Reports“, dann `kubectl get policy -n kasten-io` |
 | 47 | `103_reports.md` | Heißt der KDR-Abschnitt im Report wirklich `polices` (sic)? | `kubectl get report … -o yaml` |
+| 52 | `123_s2-granular-filter.md` | CephFS hat ein verstecktes `.snap`-Verzeichnis: nimmt K10 es beim Filesystem-Export mit (im Lab scheiterte ein NAS-`.snapshot` beim Restore)? | Szenario S2 auf einem CephFS-PVC durchspielen |
+| 54 | `125_s3-postgres-ablauf.md` | Startet das offizielle `postgres`-Image unter der SCC `restricted-v2` (zufällige UID)? | Szenario S3 im Testcluster, `oc describe pod pg-demo-0` |
+| 56 | `127_s4-vault-warum.md` | Vault unter `restricted-v2` (`IPC_LOCK` / `disable_mlock`); mit dem Helm-Chart `global.openshift=true` | Szenario S4 im Testcluster, `oc describe pod vault-0` |
+| 65 | `135_glossar-config-sicherheit.md` | ActionPodSpec / ActionPodSpecBinding: gültige `podType`-Werte und Support-Status (nicht in der API-Doku 9.0.12) | `kubectl explain actionpodspecs.config.kio.kasten.io.spec.options`, Rückfrage beim Veeam-Support |
+| 66 | `136_glossar-actions-1.md` | Lässt sich eine ImportAction direkt anlegen, ohne Import-Policy? | Test-Import mit `receiveString` und `profile` |
