@@ -47,7 +47,8 @@ kubectl wait deploy --all -n kasten-io \
 <ul class="tips">
   <li><code>--version</code> immer pinnen – Values zwischen Releases per <code>helm show values</code> diffen</li>
   <li>Values in Git, Install per GitOps (Argo CD / Flux) – dieselben Values nutzt auch der OpenShift-Operator</li>
-  <li>Ohne Ingress: <code>kubectl port-forward svc/gateway 8080:80 -n kasten-io</code></li>
+  <li><code>ingress.class</code> wird als Annotation <code>kubernetes.io/ingress.class</code> gerendert, nicht als <code>ingressClassName</code></li>
+  <li>Ohne Ingress: <code>kubectl port-forward svc/gateway 8080:80 -n kasten-io</code> → <code>/k10/#/</code></li>
 </ul>
 </v-clicks>
 
@@ -59,7 +60,11 @@ Verifiziert (über das Operator-Bundle 9.0.12, dessen CR-spec = Helm-Values):
 - auth.tokenAuth.enabled, auth.basicAuth.enabled / htpasswd / secretName
 - route.* (nur OpenShift)
 
-Verifiziert gegen das Helm-Chart k10 9.0.12 (rancher/partner-charts, appVersion 9.0.12):
+Verifiziert gegen das Helm-Chart k10 9.0.12 (rancher/partner-charts, appVersion 9.0.12),
+die values.yaml der Folie mit `helm template` gerendert (fehlerfrei):
+- Ingress k10-ingress, Pfad /k10/, Backend gateway:80; Klasse als Annotation kubernetes.io/ingress.class (deprecated) –
+  Controller, die nur spec.ingressClassName auswerten, brauchen ggf. ingress.annotations bzw. eine Default-IngressClass.
+- tls.secretName leer → Controller-Default-Zertifikat.
 - ingress.create / class / host / urlPath (Default Release-Name) / pathType / tls.enabled / tls.secretName
 - Service "gateway", Port gateway.service.externalPort = 80; NOTES.txt nennt exakt:
   kubectl --namespace kasten-io port-forward service/gateway 8080:80 → http://127.0.0.1:8080/k10/#/

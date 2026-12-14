@@ -58,6 +58,8 @@ spec:                                # = Helm-Values des Charts
       enabled: true
       dashboardURL: https://k10.apps.ocp.example.com/k10   # Pflicht, endet auf Release-Name
       openshiftURL: https://api.ocp.example.com:6443
+  scc:
+    create: true                     # Default false!
 ```
 ````
 
@@ -65,7 +67,7 @@ spec:                                # = Helm-Values des Charts
 <ul class="tips">
   <li>Helm-basierter Operator: <code>spec</code> des <code>K10</code>-CRs = Helm-Values → alles aus der Helm-Folie gilt, nur <code>ingress.*</code> → <code>route.*</code></li>
   <li><code>auth.openshift.dashboardURL</code> ist Pflicht und muss auf <code>/k10</code> (Release-Name) enden – sonst bricht das Rendern ab</li>
-  <li>OAuth-ServiceAccount, Redirect-Annotation, Token-Secret und SCCs legt das Chart selbst an</li>
+  <li><code>scc.create</code> ist per Default <code>false</code>; OAuth-ServiceAccount + Redirect-Annotation legt das Chart selbst an</li>
 </ul>
 </v-clicks>
 
@@ -97,6 +99,11 @@ vom Hersteller für Rancher veröffentlicht; templates/serviceaccount.yaml, secr
   useServiceAccountCA, caCertsAutoExtraction (Default true), usernameClaim (email), groupnameClaim (groups).
 - route.*: enabled, host, path (Default Release-Name), annotations, labels, tls.enabled,
   tls.insecureEdgeTerminationPolicy (Redirect), tls.termination (edge).
+- scc.create (Default false, README: "Whether to create a SecurityContextConstraints for K10 ServiceAccounts"),
+  scc.priority, scc.allowCSI. Mit `helm template` geprüft: erst scc.create=true erzeugt SCC "k10-scc".
+  ⚠️ prüfen: ob der Operator scc.create implizit setzt – explizit setzen schadet nicht.
+- `helm template` mit genau diesen Values (Chart 9.0.12): rendert fehlerfrei; ohne dashboardURL Abbruch mit
+  "auth.openshift.dashboardURL field is required".
 - installPlanApproval: Manual → Upgrades bewusst freigeben, Upgrade-Pfad in Release Notes prüfen.
 
 Status prüfen: `oc get k10 k10 -n kasten-io -o jsonpath='{.status.conditions}' | jq`

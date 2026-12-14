@@ -76,6 +76,7 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 |-------|--------|
 | 00 Cover, Agenda, Kubernetes vs. OpenShift | ✅ |
 | 01 Architektur & Installation (Helm, Operator, Primer) | ✅ |
-| 02 – 10 | offen |
+| 02 Location Profiles & Immutability | ✅ |
+| 03 – 10 | offen |
 
 Versionsstand: Veeam Kasten 9.0.12 (zertifiziertes OpenShift-Operator-Bundle, Channel `stable`).
