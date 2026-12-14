@@ -1,0 +1,33 @@
+---
+layout: default
+class: 'slide-agenda'
+num: '00 · Agenda'
+meta: 'Technical Deep Dive · Veeam Kasten'
+---
+
+<div class="page-label">00 · Agenda</div>
+
+# Ten topics, <span class="accent">practice</span> over basics<span class="dot">.</span>
+
+<p class="lede">
+One runnable snippet per topic plus the pitfalls that come with it. Background and doc links are in the speaker notes.
+</p>
+
+<table class="agenda"><tbody>
+  <tr><td class="t-slot-num">01</td><td class="t-arrow">→</td><td class="t-slot"><a href="/4">Architecture &amp; Installation</a></td><td class="t-meta">Helm · <Ocp label="Operator" /> · CSI · License</td></tr>
+  <tr><td class="t-slot-num">02</td><td class="t-arrow">→</td><td class="t-slot"><a href="/12">Location Profiles &amp; Immutability</a></td><td class="t-meta">S3 Object Lock</td></tr>
+  <tr><td class="t-slot-num">03</td><td class="t-arrow">→</td><td class="t-slot"><a href="/16">Export &amp; Datamover</a></td><td class="t-meta">Block Mode · <Ocp label="ODF" /></td></tr>
+  <tr><td class="t-slot-num">04</td><td class="t-arrow">→</td><td class="t-slot">Policies &amp; Policy-as-Code</td><td class="t-meta">GitOps</td></tr>
+  <tr><td class="t-slot-num">05</td><td class="t-arrow">→</td><td class="t-slot">Kanister: Blueprints, Hooks, logical backup</td><td class="t-meta">kando</td></tr>
+  <tr><td class="t-slot-num">06</td><td class="t-arrow">→</td><td class="t-slot">BlueprintBinding</td><td class="t-meta"></td></tr>
+  <tr><td class="t-slot-num">07</td><td class="t-arrow">→</td><td class="t-slot">Restore &amp; RestorePoints</td><td class="t-meta">Cross-NS · Cross-Cluster</td></tr>
+  <tr><td class="t-slot-num">08</td><td class="t-arrow">→</td><td class="t-slot">Transforms</td><td class="t-meta"><Ocp label="Routes · ImageStreams" /></td></tr>
+  <tr><td class="t-slot-num">09</td><td class="t-arrow">→</td><td class="t-slot">Disaster Recovery &amp; Multi-Cluster</td><td class="t-meta">K10 DR</td></tr>
+  <tr><td class="t-slot-num">10</td><td class="t-arrow">→</td><td class="t-slot">Operations: Monitoring, Reports, Troubleshooting</td><td class="t-meta">Prometheus</td></tr>
+</tbody></table>
+
+<!--
+Flow: 1–3 slides per topic, each with one snippet + pitfalls.
+Red badges = OpenShift-specific parts; the chapters themselves are generic.
+Agenda links will be added once the chapters are final.
+-->

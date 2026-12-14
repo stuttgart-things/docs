@@ -57,73 +57,73 @@ Release Notes: https://docs.kasten.io/latest/releasenotes.html
 -->
 
 ---
-src: ./slides/00_agenda.md
+src: ./slides/de/00_agenda.md
 ---
 
 ---
-src: ./slides/01_k8s-vs-openshift.md
+src: ./slides/de/01_k8s-vs-openshift.md
 ---
 
 ---
-src: ./slides/10_section-architektur.md
+src: ./slides/de/10_section-architektur.md
 ---
 
 ---
-src: ./slides/11_architektur.md
+src: ./slides/de/11_architektur.md
 ---
 
 ---
-src: ./slides/12_install-helm.md
+src: ./slides/de/12_install-helm.md
 ---
 
 ---
-src: ./slides/13_install-operator.md
+src: ./slides/de/13_install-operator.md
 ---
 
 ---
-src: ./slides/14_primer.md
+src: ./slides/de/14_primer.md
 ---
 
 ---
-src: ./slides/15_csi-snapshots.md
+src: ./slides/de/15_csi-snapshots.md
 ---
 
 ---
-src: ./slides/16_storage-arten.md
+src: ./slides/de/16_storage-arten.md
 ---
 
 ---
-src: ./slides/17_lizenzierung.md
+src: ./slides/de/17_lizenzierung.md
 ---
 
 ---
-src: ./slides/20_section-profiles.md
+src: ./slides/de/20_section-profiles.md
 ---
 
 ---
-src: ./slides/21_location-profile.md
+src: ./slides/de/21_location-profile.md
 ---
 
 ---
-src: ./slides/22_object-lock.md
+src: ./slides/de/22_object-lock.md
 ---
 
 ---
-src: ./slides/23_immutability-grenzen.md
+src: ./slides/de/23_immutability-grenzen.md
 ---
 
 ---
-src: ./slides/30_section-export.md
+src: ./slides/de/30_section-export.md
 ---
 
 ---
-src: ./slides/31_export-mechanik.md
+src: ./slides/de/31_export-mechanik.md
 ---
 
 ---
-src: ./slides/32_export-storageclass.md
+src: ./slides/de/32_export-storageclass.md
 ---
 
 ---
-src: ./slides/33_ceph.md
+src: ./slides/de/33_ceph.md
 ---

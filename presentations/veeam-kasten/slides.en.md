@@ -1,0 +1,129 @@
+---
+theme: default
+title: Veeam Kasten – Technical Deep Dive
+info: Veeam Kasten (K10) · Technical Deep Dive · generic Kubernetes, OpenShift specifics highlighted
+highlighter: shiki
+lineNumbers: false
+drawings:
+  persist: false
+transition: slide-left
+mdc: true
+download: false
+record: false
+contextMenu: false
+toc: false
+canvasWidth: 1920
+aspectRatio: '16/9'
+defaults:
+  hideInToc: true
+fonts:
+  sans: Inter
+  serif: Inter
+  mono: JetBrains Mono
+colorSchema: light
+layout: cover
+class: 'slide-cover'
+num: 'Cover'
+meta: 'Veeam Kasten 9.0.x'
+---
+
+<div class="topline">Technical Deep Dive · Kubernetes Data Protection</div>
+
+<div class="kicker">Veeam Kasten (K10)</div>
+
+<h1>Kasten in <span class="accent">depth</span><span class="dot">.</span></h1>
+
+<p class="sub">
+  Architecture, policies, Kanister, restore &amp; DR —<br/>
+  generic Kubernetes, OpenShift specifics <Ocp label="highlighted" />
+</p>
+
+<!--
+Audience: colleagues at the customer who already use Kasten in parts → no basics.
+The deck doubles as a reference: all snippets are meant to be copied.
+
+Conventions:
+- The baseline is generic Kubernetes (kubectl, Helm, Ingress).
+- OpenShift-specific content carries the red OpenShift badge; whole OpenShift slides also get a red
+  left border (class: is-ocp). Those use `oc` instead of `kubectl`.
+
+Version baseline (verified against the certified OpenShift operator bundle,
+github.com/redhat-openshift-ecosystem/certified-operators → operators/k10-kasten-operator-rhmp):
+- latest bundle: 9.0.12, channel "stable"
+- supported OCP versions per bundle: v4.14 – v5.0 (com.redhat.openshift.versions)
+
+⚠️ verify: ask for the customer's versions (Kasten, Kubernetes/OCP) before the session.
+Release notes: https://docs.kasten.io/latest/releasenotes/
+-->
+
+---
+src: ./slides/en/00_agenda.md
+---
+
+---
+src: ./slides/en/01_k8s-vs-openshift.md
+---
+
+---
+src: ./slides/en/10_section-architektur.md
+---
+
+---
+src: ./slides/en/11_architektur.md
+---
+
+---
+src: ./slides/en/12_install-helm.md
+---
+
+---
+src: ./slides/en/13_install-operator.md
+---
+
+---
+src: ./slides/en/14_primer.md
+---
+
+---
+src: ./slides/en/15_csi-snapshots.md
+---
+
+---
+src: ./slides/en/16_storage-arten.md
+---
+
+---
+src: ./slides/en/17_lizenzierung.md
+---
+
+---
+src: ./slides/en/20_section-profiles.md
+---
+
+---
+src: ./slides/en/21_location-profile.md
+---
+
+---
+src: ./slides/en/22_object-lock.md
+---
+
+---
+src: ./slides/en/23_immutability-grenzen.md
+---
+
+---
+src: ./slides/en/30_section-export.md
+---
+
+---
+src: ./slides/en/31_export-mechanik.md
+---
+
+---
+src: ./slides/en/32_export-storageclass.md
+---
+
+---
+src: ./slides/en/33_ceph.md
+---

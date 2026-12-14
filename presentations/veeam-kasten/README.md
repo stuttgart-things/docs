@@ -14,8 +14,11 @@ Inhalte liegen im Git; `package.json`, `node_modules/`, `pnpm-lock.yaml` und `di
 
 ```
 .
-├── slides.md        # Entry-Deck — Headmatter + Cover + `src:`-Includes
-├── slides/          # Kapitel-Partials (00_agenda.md, 11_architektur.md, …)
+├── slides.md        # Entry-Deck DEUTSCH — Headmatter + Cover + `src:`-Includes auf slides/de/
+├── slides.en.md     # Entry-Deck ENGLISCH — gleiche Struktur, Includes auf slides/en/
+├── slides/
+│   ├── de/          # Kapitel-Partials Deutsch (00_agenda.md, 11_architektur.md, …)
+│   └── en/          # dieselben Dateinamen auf Englisch
 ├── layouts/         # Vue-Layouts (cover, default, section) – aus python-netzwerk übernommen
 ├── components/      # Ocp.vue – OpenShift-Badge: <Ocp /> bzw. <Ocp label="ODF" />
 ├── setup/           # main.ts (lädt style.css), shiki.ts (dunkles Code-Theme), mermaid.ts (Diagramm-Farben)
@@ -24,6 +27,14 @@ Inhalte liegen im Git; `package.json`, `node_modules/`, `pnpm-lock.yaml` und `di
 └── vite.config.ts   # Dev-Server-Host-Freigaben
 ```
 
+### Zwei Sprachen
+
+Deutsch und Englisch sind zwei Entry-Decks über dieselben Layouts, Komponenten und Styles.
+Jede Folie existiert unter **gleichem Dateinamen** in `slides/de/` und `slides/en/` – Änderungen immer in
+beiden Sprachen nachziehen (Snippets/Code identisch, nur Text, Code-Kommentare und Notes übersetzt).
+Für die englische Version in allen `dagger`-Befehlen unten `--slides ./slides.en.md` statt `./slides.md`
+übergeben (das Modul schreibt die Datei im Container als `slides.md`, die relativen `src:`-Pfade bleiben gültig).
+
 ### Konventionen
 
 | Element | Verwendung |
@@ -31,7 +42,7 @@ Inhalte liegen im Git; `package.json`, `node_modules/`, `pnpm-lock.yaml` und `di
 | `<Ocp />` | Badge an OpenShift-spezifischen Inhalten (Titel, Bullets, Agenda) |
 | `class: 'is-ocp'` | ganze Folie OpenShift-spezifisch → roter Rand links, `oc` statt `kubectl` |
 | `<ul class="tips">` | 2–4 Stolperfallen / Best Practices unter dem Snippet |
-| `⚠️ prüfen` | in den Speaker Notes: nicht gegen die offizielle Doku verifiziert |
+| `⚠️ prüfen` / `⚠️ verify` | in den Speaker Notes: nicht gegen die offizielle Doku verifiziert |
 
 ## Live-Dev-Server
 
@@ -68,6 +79,7 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
   --addons @slidev/types \
   export --path /tmp/veeam-kasten/out
 # → /tmp/veeam-kasten/out/slides-export.pdf
+# Englisch: --slides ./slides.en.md und z. B. --path /tmp/veeam-kasten/out-en
 ```
 
 ## Stand
@@ -80,4 +92,4 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | 03 Export & Datamover | 🔄 |
 | 04 – 10 | offen |
 
-Versionsstand: Veeam Kasten 9.0.12 (Snippets gegen docs.kasten.io 9.0.12 geprüft) (zertifiziertes OpenShift-Operator-Bundle, Channel `stable`).
+Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand.
