@@ -14,8 +14,8 @@ Pro Thema ein lauffähiges Snippet und die Stolperfallen dazu. Hintergründe und
 </p>
 
 <table class="agenda"><tbody>
-  <tr><td class="t-slot-num">01</td><td class="t-arrow">→</td><td class="t-slot"><a href="/4">Architektur &amp; Installation</a></td><td class="t-meta">Helm · <Ocp label="Operator" /></td></tr>
-  <tr><td class="t-slot-num">02</td><td class="t-arrow">→</td><td class="t-slot"><a href="/9">Location Profiles &amp; Immutability</a></td><td class="t-meta">S3 Object Lock</td></tr>
+  <tr><td class="t-slot-num">01</td><td class="t-arrow">→</td><td class="t-slot"><a href="/4">Architektur &amp; Installation</a></td><td class="t-meta">Helm · <Ocp label="Operator" /> · CSI · Lizenz</td></tr>
+  <tr><td class="t-slot-num">02</td><td class="t-arrow">→</td><td class="t-slot"><a href="/12">Location Profiles &amp; Immutability</a></td><td class="t-meta">S3 Object Lock</td></tr>
   <tr><td class="t-slot-num">03</td><td class="t-arrow">→</td><td class="t-slot">CSI-Snapshots &amp; VolumeSnapshotClass</td><td class="t-meta"><Ocp label="ODF" /></td></tr>
   <tr><td class="t-slot-num">04</td><td class="t-arrow">→</td><td class="t-slot">Policies &amp; Policy-as-Code</td><td class="t-meta">GitOps</td></tr>
   <tr><td class="t-slot-num">05</td><td class="t-arrow">→</td><td class="t-slot">Kanister: Blueprints, Hooks, logisches Backup</td><td class="t-meta">kando</td></tr>

@@ -75,7 +75,7 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | Thema | Status |
 |-------|--------|
 | 00 Cover, Agenda, Kubernetes vs. OpenShift | ✅ |
-| 01 Architektur & Installation (Helm, Operator, Primer) | ✅ |
+| 01 Architektur & Installation (Helm, Operator, Primer, Lizenz, Storage-Grundlagen) | 🔄 |
 | 02 Location Profiles & Immutability | ✅ |
 | 03 – 10 | offen |
 

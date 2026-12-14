@@ -85,6 +85,18 @@ src: ./slides/14_primer.md
 ---
 
 ---
+src: ./slides/15_csi-snapshots.md
+---
+
+---
+src: ./slides/16_storage-arten.md
+---
+
+---
+src: ./slides/17_lizenzierung.md
+---
+
+---
 src: ./slides/20_section-profiles.md
 ---
 
