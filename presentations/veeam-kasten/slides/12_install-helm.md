@@ -1,0 +1,78 @@
+---
+layout: default
+num: '01 · Installation (Helm)'
+meta: 'Thema 1 · Architektur & Installation'
+---
+
+<div class="page-label">01 · Installation · generisch</div>
+
+# Installation per <span class="accent">Helm</span><span class="dot">.</span>
+
+````md magic-move
+```bash
+helm repo add kasten https://charts.kasten.io/
+helm repo update
+
+# Einzige verlässliche Referenz: die Values der Zielversion
+helm show values kasten/k10 --version 9.0.12 > k10-values-default.yaml
+```
+
+```yaml
+# values.yaml
+global:
+  persistence:
+    storageClass: <storageclass>   # für K10-eigene PVCs (catalog, jobs, …)
+ingress:
+  create: true
+  class: nginx
+  host: k10.example.com
+  tls:
+    enabled: true
+auth:
+  tokenAuth:
+    enabled: true                  # Labor – produktiv: OIDC
+```
+
+```bash
+helm upgrade --install k10 kasten/k10 \
+  --namespace kasten-io --create-namespace \
+  --version 9.0.12 -f values.yaml
+
+kubectl wait deploy --all -n kasten-io \
+  --for=condition=Available --timeout=10m
+```
+````
+
+<v-clicks>
+<ul class="tips">
+  <li><code>--version</code> immer pinnen – Values zwischen Releases per <code>helm show values</code> diffen</li>
+  <li>Values in Git, Install per GitOps (Argo CD / Flux) – dieselben Values nutzt auch der OpenShift-Operator</li>
+  <li>Ohne Ingress: <code>kubectl port-forward svc/gateway 8080:80 -n kasten-io</code></li>
+</ul>
+</v-clicks>
+
+<!--
+Generischer Weg auf jedem Kubernetes (inkl. OpenShift, falls der Kunde dort Helm statt Operator nutzt).
+
+Verifiziert (über das Operator-Bundle 9.0.12, dessen CR-spec = Helm-Values):
+- global.persistence.storageClass, global.persistence.catalog.size
+- auth.tokenAuth.enabled, auth.basicAuth.enabled / htpasswd / secretName
+- route.* (nur OpenShift)
+
+⚠️ prüfen (docs.kasten.io beim Erstellen nicht erreichbar):
+- Chart-Repo https://charts.kasten.io/ und Chart-Name kasten/k10
+- ingress.create / ingress.class / ingress.host / ingress.tls.enabled (+ ingress.urlPath, Default "k10")
+- Dashboard-URL: https://<host>/k10/#/ bzw. nach port-forward http://127.0.0.1:8080/k10/#/
+- Service-Name "gateway" für den port-forward
+- OIDC: auth.oidcAuth.enabled, providerURL, redirectURL, scopes, clientID, clientSecret/clientSecretName, usernameClaim, groupClaim
+  → https://docs.kasten.io/latest/access/authentication.html
+
+Tipp: `helm show values` gegen die Values der Vorversion diffen, bevor man upgradet – Kasten benennt
+Values gelegentlich um bzw. entfernt sie (z. B. Grafana).
+`kubectl wait deploy --all` wartet auf alle Deployments im Namespace; bei Problemen zuerst
+`kubectl get pods -n kasten-io` und `kubectl get events -n kasten-io --sort-by=.lastTimestamp`.
+
+Doku:
+- https://docs.kasten.io/latest/install/install.html
+- https://docs.kasten.io/latest/install/advanced.html
+-->

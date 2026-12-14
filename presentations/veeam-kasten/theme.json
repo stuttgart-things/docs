@@ -1,0 +1,17 @@
+{
+  "name": "slidev-theme-veeam-kasten",
+  "version": "0.1.0",
+  "description": "Veeam Kasten Technical Deep Dive — deck theme",
+  "private": true,
+  "slidev": {
+    "defaults": {
+      "fonts": {
+        "sans": "Inter",
+        "mono": "JetBrains Mono"
+      },
+      "aspectRatio": "16/9",
+      "canvasWidth": 1920
+    },
+    "colorSchema": "light"
+  }
+}

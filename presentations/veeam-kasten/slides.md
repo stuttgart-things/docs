@@ -1,0 +1,85 @@
+---
+theme: default
+title: Veeam Kasten – Technical Deep Dive
+info: Veeam Kasten (K10) · Technical Deep Dive · Kubernetes generisch, OpenShift-Besonderheiten markiert
+highlighter: shiki
+lineNumbers: false
+drawings:
+  persist: false
+transition: slide-left
+mdc: true
+download: false
+record: false
+contextMenu: false
+toc: false
+canvasWidth: 1920
+aspectRatio: '16/9'
+defaults:
+  hideInToc: true
+fonts:
+  sans: Inter
+  serif: Inter
+  mono: JetBrains Mono
+colorSchema: light
+layout: cover
+class: 'slide-cover'
+num: 'Cover'
+meta: 'Veeam Kasten 9.0.x'
+---
+
+<div class="topline">Technical Deep Dive · Kubernetes Data Protection</div>
+
+<div class="kicker">Veeam Kasten (K10)</div>
+
+<h1>Kasten in der <span class="accent">Tiefe</span><span class="dot">.</span></h1>
+
+<p class="sub">
+  Architektur, Policies, Kanister, Restore &amp; DR —<br/>
+  generisch für Kubernetes, OpenShift-Besonderheiten <Ocp label="markiert" />
+</p>
+
+<!--
+Zielgruppe: Kollegen beim Kunden, Kasten ist teilweise schon im Einsatz → keine Grundlagen.
+Das Deck ist gleichzeitig Nachschlagewerk: alle Snippets sind zum Kopieren gedacht.
+
+Konvention:
+- Basis ist generisches Kubernetes (kubectl, Helm, Ingress).
+- OpenShift-spezifische Inhalte tragen das rote OpenShift-Badge; ganze OpenShift-Folien
+  zusätzlich einen roten Rand links (class: is-ocp). Dort wird `oc` statt `kubectl` verwendet.
+
+Versionsstand (verifiziert gegen das zertifizierte OpenShift-Operator-Bundle,
+github.com/redhat-openshift-ecosystem/certified-operators → operators/k10-kasten-operator-rhmp):
+- neuestes Bundle: 9.0.12, Channel "stable"
+- unterstützte OCP-Versionen laut Bundle: v4.14 – v5.0 (com.redhat.openshift.versions)
+
+⚠️ prüfen: Stand beim Kunden (Kasten-Version, K8s-/OCP-Version) vor dem Termin abfragen.
+Release Notes: https://docs.kasten.io/latest/releasenotes.html
+-->
+
+---
+src: ./slides/00_agenda.md
+---
+
+---
+src: ./slides/01_k8s-vs-openshift.md
+---
+
+---
+src: ./slides/10_section-architektur.md
+---
+
+---
+src: ./slides/11_architektur.md
+---
+
+---
+src: ./slides/12_install-helm.md
+---
+
+---
+src: ./slides/13_install-operator.md
+---
+
+---
+src: ./slides/14_primer.md
+---
