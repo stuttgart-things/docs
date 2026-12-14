@@ -73,8 +73,15 @@ die values.yaml der Folie mit `helm template` gerendert (fehlerfrei):
 - Grafana wird nicht mehr mitinstalliert: grafana.dashboards.enabled legt nur Dashboards als ConfigMaps
   für einen externen Grafana-Sidecar an (→ Thema 10).
 
-⚠️ prüfen: Chart-Repo-URL https://charts.kasten.io/ (Chart-Name k10 verifiziert; Repo-URL aus Kenntnisstand)
-OIDC-Felder (auth.oidcAuth.*) → https://docs.kasten.io/latest/access/authentication.html
+Verifiziert gegen docs.kasten.io (9.0.12):
+- Repo: `helm repo add kasten https://charts.kasten.io/` (Doku-Quickstart; index.yaml erreichbar).
+- OIDC (access/authentication): auth.oidcAuth.enabled, providerURL, redirectURL, scopes, prompt, clientID,
+  clientSecret bzw. clientSecretName, usernameClaim, usernamePrefix, groupClaim, groupPrefix,
+  sessionDuration, refreshTokenSupport, pkceRequired.
+- Upgrade (install/upgrade): max. 4 Versionen pro Sprung (sonst Step-Upgrade mit --version),
+  ≥ 50 % freier Platz im Catalog-PVC; empfohlener Pfad über Settings → System Information oder
+  `k10tools primer upgrade`. Doku-Kommando: helm get values k10 -o yaml > k10_val.yaml && helm upgrade … -f k10_val.yaml.
+- OpenShift mit Helm statt Operator: Doku setzt immer `--set scc.create=true`.
 
 Tipp: `helm show values` gegen die Values der Vorversion diffen, bevor man upgradet – Kasten benennt
 Values gelegentlich um bzw. entfernt sie (z. B. Grafana).
@@ -82,6 +89,7 @@ Values gelegentlich um bzw. entfernt sie (z. B. Grafana).
 `kubectl get pods -n kasten-io` und `kubectl get events -n kasten-io --sort-by=.lastTimestamp`.
 
 Doku:
-- https://docs.kasten.io/latest/install/install.html
-- https://docs.kasten.io/latest/install/advanced.html
+- https://docs.kasten.io/latest/install/install/
+- https://docs.kasten.io/latest/install/advanced/
+- https://docs.kasten.io/latest/install/upgrade/
 -->

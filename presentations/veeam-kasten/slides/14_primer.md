@@ -8,14 +8,15 @@ meta: 'Thema 1 · Architektur & Installation'
 
 # Primer &amp; <span class="accent">Smoke-Test</span><span class="dot">.</span>
 
-```bash {1-2|4-7|9-11}
-# Cluster-Check: K8s-Version, RBAC, CSI-Treiber, VolumeSnapshotClasses
+```bash {1-4|6-8|10-12}
+# Voraussetzungen lokal: kubectl, helm >= 3.18, jq + Helm-Repo "kasten"
+# Image-Version = neuestes Chart im Repo (helm search repo kasten/k10)
+helm repo add kasten https://charts.kasten.io/ && helm repo update
 curl -s https://docs.kasten.io/downloads/9.0.12/tools/k10_primer.sh | bash
 
-# CSI-Roundtrip für eine konkrete StorageClass:
-# PVC → Snapshot → Restore → Daten vergleichen
+# CSI-Roundtrip für eine StorageClass: PVC → Snapshot → Restore
 curl -s https://docs.kasten.io/downloads/9.0.12/tools/k10_primer.sh \
-  | bash /dev/stdin -s <storageclass>
+  | bash /dev/stdin csi -s <storageclass> -n k10-primer
 
 # Nach der Installation
 kubectl get pods -n kasten-io
@@ -24,26 +25,27 @@ kubectl get events -n kasten-io --sort-by=.lastTimestamp | tail
 
 <v-clicks>
 <ul class="tips">
-  <li>Primer startet Pods im aktuellen Namespace → Wegwerf-Namespace wählen; braucht Cluster-Admin</li>
-  <li>Version in der URL = Zielversion – ältere Primer prüfen gegen eine alte Support-Matrix</li>
-  <li><code>-s &lt;sc&gt;</code> ist der wertvolle Test: findet fehlende <code>k10.kasten.io/is-snapshot-class</code>-Annotation (→ Thema 3)</li>
-  <li><Ocp /> StorageClass <code>ocs-storagecluster-ceph-rbd</code>, Namespace per <code>oc project</code>; Status zusätzlich über <code>oc get k10 k10 -n kasten-io</code></li>
+  <li>Job läuft per Default im Namespace <code>default</code> → mit <code>-n</code> umlenken; legt temporär SA + ClusterRoleBinding an</li>
+  <li>Image-Tag kommt aus dem Helm-Repo, nicht aus der URL – Air-Gapped: <code>-i &lt;registry&gt;/k10tools:9.0.12</code></li>
+  <li><code>csi -s &lt;sc&gt;</code> ist der wertvolle Test: findet fehlende <code>k10.kasten.io/is-snapshot-class</code>-Annotation (→ Thema 3)</li>
+  <li><Ocp /> StorageClass <code>ocs-storagecluster-ceph-rbd</code>; Status zusätzlich über <code>oc get k10 k10 -n kasten-io</code></li>
 </ul>
 </v-clicks>
 
 <!--
-Primer = Pre-Flight-Script von Kasten. Prüft u. a.:
-- Kubernetes-Version gegen Support-Matrix
-- RBAC / Aggregated-API-Fähigkeit
-- CSI-Treiber, VolumeSnapshot-CRDs, VolumeSnapshotClasses und deren K10-Annotation
-- mit -s <StorageClass>: vollständiger Snapshot-/Restore-Roundtrip auf dieser StorageClass
-
-Air-Gapped: Primer-Image muss aus der eigenen Registry kommen (-i <image>).
-⚠️ prüfen: Syntax `bash /dev/stdin -s <sc>` und `-i` (Kenntnisstand 6.x–8.x). In neueren Versionen gibt es
-zusätzlich `k10tools primer` bzw. `k10tools primer storage check csi -f <config>`.
-→ https://docs.kasten.io/latest/install/requirements.html#pre-flight-checks
-⚠️ prüfen: Download-Pfad docs.kasten.io/downloads/<version>/tools/k10_primer.sh für 9.0.12.
+Verifiziert gegen k10_primer.sh (docs.kasten.io/downloads/9.0.12/tools/k10_primer.sh) und
+https://docs.kasten.io/latest/install/requirements/#pre-flight-checks :
+- Ohne Argument: Basis-Primer (`./k10tools primer`) – K8s-Version/Settings, StorageClasses, CSI-Basischeck.
+- Checker als erstes Argument: `csi` oder `blockmount`, dann `-s <storageclass>` [-u runAsUser, Default 1000]
+  oder `-f <config.yaml>`; `csi config-yaml` erzeugt eine Vorlage. → intern `k10tools primer storage check csi`.
+- Allgemeine Flags: -i <k10tools-Image>, -k <kanister-tools-Image>, -d <imagePullSecret>, -n <Namespace> (Default "default").
+- Script prüft lokal: kubectl, helm (>= 3.18.0), jq, base64; `helm repo list` muss charts.kasten.io enthalten.
+  Ohne -i nimmt es gcr.io/kasten-images/k10tools:<neueste Chart-Version aus `helm search repo kasten/k10`>
+  → Repo vorher updaten bzw. für eine bestimmte Version -i setzen.
+- Legt ServiceAccount + ClusterRoleBinding an und räumt per trap wieder ab (Cluster-Admin nötig).
+- Air-Gapped laut Doku: `| bash /dev/stdin -i repo.example.com/k10tools:9.0.12`.
+- Für Upgrades: `k10tools primer upgrade` zeigt den empfohlenen Upgrade-Pfad (operating/k10tools).
 
 OpenShift: Name der ODF-RBD-StorageClass ist Default bei ODF-Installationen (ocs-storagecluster-ceph-rbd),
-beim Kunden mit `oc get sc` prüfen.
+beim Kunden mit `oc get sc` prüfen. Die Operator-Doku nutzt denselben Primer-Aufruf.
 -->

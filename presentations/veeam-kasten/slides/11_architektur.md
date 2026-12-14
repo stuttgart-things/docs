@@ -48,13 +48,15 @@ kubectl api-resources --api-group=actions.kio.kasten.io
 Hintergrund:
 - K10 ist ein Satz von Microservices im Namespace kasten-io (Default).
 - Zwei API-Typen:
-  * CRDs (config.kio.kasten.io: Profile, Policy, PolicyPreset, TransformSet, BlueprintBinding, StorageSecurityContext …;
+  * CRDs (config.kio.kasten.io: Profile, Policy, PolicyPreset, TransformSet, BlueprintBinding,
+    StorageSecurityContext, StorageSecurityContextBinding; datamover.kio.kasten.io: FileRecoverySession;
     reporting.kio.kasten.io: Report; dist.kio.kasten.io: Multi-Cluster; auth.kio.kasten.io: K10ClusterRoleBinding;
     cr.kanister.io: Blueprint, ActionSet, Profile)
   * Aggregated APIs, bedient durch aggregatedapis-svc
     (actions.kio.kasten.io: BackupAction, RestoreAction, ExportAction, ImportAction, RunAction, RetireAction, CancelAction, …;
     apps.kio.kasten.io: RestorePoint, RestorePointContent, ClusterRestorePoint, Application;
-    repositories.kio.kasten.io: StorageRepository; vault.kio.kasten.io: Passkey)
+    repositories.kio.kasten.io: StorageRepository; vault.kio.kasten.io: Passkey;
+    dr.kio.kasten.io: KastenDRReview, KastenDRRestore)
 - OpenShift: zusätzlich das Console-Plugin "veeam-kasten-console-plugin" (verifiziert im Operator-Bundle 9.0.12).
 
 Images im OpenShift-Bundle 9.0.12 (relatedImages, = Komponenten dieser Version):
@@ -63,9 +65,12 @@ datamover, dex, events, executor, frontend, frsession, garbagecollector, gateway
 k10tools, kanister, kanister-tools, logging, metering, metric-sidecar, ocpconsoleplugin, prometheus,
 repositories, state, upgrade, vbrintegrationapi.
 PVCs (Chart 9.0.12, global.persistence): catalog, jobs, logging, metering (+ prometheus, falls aktiv).
-⚠️ prüfen: Zuordnung Kind → API-Gruppe aus Kenntnisstand; die Befehle auf der Folie zeigen die echte Liste.
+Verifiziert: Kind → API-Gruppe gegen docs.kasten.io/latest/api/* (9.0.12). APIService-Objekte im gerenderten Chart 9.0.12:
+v1alpha1.{actions,apps,dr,repositories,vault}.kio.kasten.io → genau diese Gruppen sind aggregiert.
+Actions-Kinds laut Doku: Backup/BackupCluster/Restore/RestoreCluster/BatchRestore/Export/Import/Run/Retire/Cancel/
+Report/Upgrade/ValidateAction. Die Befehle auf der Folie zeigen die echte Liste im Kundencluster.
 
 Doku:
-- https://docs.kasten.io/latest/architecture/
+- https://docs.kasten.io/latest/api/concepts/
 - https://docs.kasten.io/latest/api/
 -->

@@ -11,7 +11,7 @@ meta: 'Thema 1 · Architektur & Installation · OpenShift'
 
 ````md magic-move
 ```bash
-# Welche Kasten-Pakete bietet der Cluster an? (Free / Terms / Marketplace)
+# Welche Kasten-Pakete bietet der Cluster an? (Certified / Marketplace)
 oc get packagemanifests -n openshift-marketplace | grep -i kasten
 
 # Katalogquelle + Default-Channel des gewählten Pakets
@@ -36,7 +36,7 @@ metadata:
 spec:
   name: k10-kasten-operator-rhmp      # Paketname aus Schritt 1
   channel: stable
-  source: redhat-marketplace          # catalogSource aus Schritt 1
+  source: certified-operators         # oder redhat-marketplace → Schritt 1
   sourceNamespace: openshift-marketplace
   installPlanApproval: Manual
 ```
@@ -59,7 +59,7 @@ spec:                                # = Helm-Values des Charts
       dashboardURL: https://k10.apps.ocp.example.com/k10   # Pflicht, endet auf Release-Name
       openshiftURL: https://api.ocp.example.com:6443
   scc:
-    create: true                     # Default false!
+    create: true                     # Chart-Default false – explizit setzen
 ```
 ````
 
@@ -84,10 +84,14 @@ Verifiziert gegen das zertifizierte Bundle k10-kasten-operator-rhmp 9.0.12
 - Console-Plugin: "veeam-kasten-console-plugin"
 - ClusterPermissions u. a. auf security.openshift.io/securitycontextconstraints und route.openshift.io/routes
 
-Es gibt mehrere Pakete im OperatorHub (Free / Terms-based / Red Hat Marketplace). Daher Schritt 1:
-Paketname + catalogSource NICHT raten, sondern per packagemanifest auslesen.
-⚠️ prüfen: Paketnamen der Free/Terms-Varianten (vermutlich k10-kasten-operator bzw. k10-kasten-operator-term,
-catalogSource certified-operators) – im Kunden-Cluster mit Schritt 1 verifizieren.
+Doku (install/openshift/operator): im OperatorHub "Certified Operator" oder "Marketplace"-Version
+("Veeam Kasten (Enterprise - PAYGO)", braucht registrierten Cluster + Red Hat Marketplace Operator).
+Free-Lizenz (voll funktionsfähig bis 5 Nodes) ist gebündelt; Enterprise-Lizenz darüber.
+Channel stable, Installationsmodus "A specific namespace", Console-Plugin optional aktivierbar.
+Paketname + catalogSource NICHT raten, sondern per packagemanifest (Schritt 1) auslesen.
+⚠️ prüfen im Kunden-Cluster: catalogSource des gewählten Pakets (certified-operators vs. redhat-marketplace) –
+das Bundle k10-kasten-operator-rhmp liegt im Repo redhat-openshift-ecosystem/certified-operators.
+Air-Gapped: Paket k10-kasten-operator-rhmp ins ImageSetConfiguration (oc-mirror) aufnehmen (Doku-Beispiel).
 
 auth.openshift.* – verifiziert gegen das Helm-Chart k10 9.0.12 (appVersion 9.0.12, aus rancher/partner-charts,
 vom Hersteller für Rancher veröffentlicht; templates/serviceaccount.yaml, secrets.yaml, k10-config.yaml):
@@ -101,7 +105,10 @@ vom Hersteller für Rancher veröffentlicht; templates/serviceaccount.yaml, secr
   tls.insecureEdgeTerminationPolicy (Redirect), tls.termination (edge).
 - scc.create (Default false, README: "Whether to create a SecurityContextConstraints for K10 ServiceAccounts"),
   scc.priority, scc.allowCSI. Mit `helm template` geprüft: erst scc.create=true erzeugt SCC "k10-scc".
-  ⚠️ prüfen: ob der Operator scc.create implizit setzt – explizit setzen schadet nicht.
+  Doku: Helm-Installation auf OpenShift immer mit `--set scc.create=true`; die Operator-Doku sagt
+  "Veeam Kasten installs customized SCC" und zeigt nur scc.priority im Operand. Ob der Operator scc.create per
+  Override setzt, ist im Bundle nicht sichtbar (steckt im Operator-Image) → explizit setzen schadet nicht.
+  Seit OCP 4.14 setzt Kasten an eigenen Pods die Annotation openshift.io/required-scc (nicht an Kanister-Hook-Pods).
 - `helm template` mit genau diesen Values (Chart 9.0.12): rendert fehlerfrei; ohne dashboardURL Abbruch mit
   "auth.openshift.dashboardURL field is required".
 - installPlanApproval: Manual → Upgrades bewusst freigeben, Upgrade-Pfad in Release Notes prüfen.
@@ -109,6 +116,8 @@ vom Hersteller für Rancher veröffentlicht; templates/serviceaccount.yaml, secr
 Status prüfen: `oc get k10 k10 -n kasten-io -o jsonpath='{.status.conditions}' | jq`
 → Helm-Operator setzt Conditions (Initialized, Deployed, ReleaseFailed …); bei ReleaseFailed steht die Helm-Fehlermeldung im Status.
 
-⚠️ prüfen: Upgrade-Pfad https://docs.kasten.io/latest/operating/upgrade.html
-Doku: https://docs.kasten.io/latest/install/openshift/operator.html
+Upgrade (install/upgrade): max. 4 Versionen pro Sprung, sonst Step-Upgrade; ≥ 50 % freier Platz im Catalog-PVC.
+Empfohlenen Pfad zeigt Settings → System Information bzw. `k10tools primer upgrade`.
+Proxy: OpenShift-Cluster-Proxy greift NICHT für Kasten-Pods → global.proxy.httpProxy/httpsProxy/noProxy im Operand setzen.
+Doku: https://docs.kasten.io/latest/install/openshift/operator/
 -->

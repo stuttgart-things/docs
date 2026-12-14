@@ -21,8 +21,8 @@ meta: 'Thema 2 · Location Profiles & Immutability'
 <div class="surface" style="padding: 24px 30px;">
 <div class="eyebrow" style="font-size: 16px; color: var(--ocp);">Nicht geschützt</div>
 <ul class="tips">
-  <li>K10-Catalog &amp; Konfiguration im Cluster → K10 DR (Thema 9)</li>
-  <li>Verlorene Passphrase / Encryption Key → Daten unlesbar</li>
+  <li>K10-Catalog im Cluster: manuelles Retire „löscht“ Restore Points aus K10-Sicht → K10 DR ebenfalls immutable (Thema 9)</li>
+  <li>Verlorener Passkey (Passphrase / KMS / Vault) → Daten unlesbar</li>
   <li>Retention im Mode <code>GOVERNANCE</code>: <code>s3:BypassGovernanceRetention</code> kann löschen</li>
 </ul>
 </div>
@@ -44,12 +44,15 @@ Botschaft: Immutability ist eine Eigenschaft des Buckets, nicht von K10. Sie sch
 aber nicht die Fähigkeit, sie wiederzufinden (Catalog) oder zu entschlüsseln (Key).
 
 - Ohne K10 DR (Thema 9) ist ein immutables Backup nach Cluster-Verlust nur mit Aufwand importierbar.
-- Encryption: K10 verschlüsselt Exporte; die Schlüssel (Passkey/Passphrase, vault.kio.kasten.io) gehören
-  außerhalb des Clusters gesichert. ⚠️ prüfen: aktuelle Passkey-Verwaltung in 9.x
-  https://docs.kasten.io/latest/operating/k10_dr.html und …/usage/encryption
-- GOVERNANCE vs. COMPLIANCE ist generisches S3-Verhalten. Welchen Mode K10 setzt → ⚠️ prüfen (Doku Immutability);
+- Doku usage/immutable "Comprehensive Protection": Angreifer mit Cluster-Zugriff kann alle Restore Points retiren –
+  aus K10-Sicht existieren sie dann nicht mehr. Abhilfe: DR-Policy auf ein immutables Profile, mindestens so häufig
+  wie die häufigste immutable Policy; DR-Protection-Period ≥ längste Protection Period der App-Profile.
+- Encryption (operating/passkey): Envelope Encryption – Passkeys (Passphrase, AWS KMS, HashiCorp Vault Transit,
+  Azure Key Vault) schützen den Primary Key. Mind. ein gültiger Passkey nötig; Passphrase außerhalb des Clusters
+  sichern, sie wird für DR gebraucht. Doku empfiehlt KMS/Vault statt Passphrase.
+- GOVERNANCE vs. COMPLIANCE ist generisches S3-Verhalten. Die Kasten-Doku nennt den Mode nicht → ⚠️ prüfen;
   die Stichprobe auf der Folie zeigt es im Kundensystem direkt (Feld Retention.Mode).
 - Organisatorisch: Bucket in separatem Account/Tenant, K10-Credentials ohne Admin-Rechte am Bucket,
-  kein s3:BypassGovernanceRetention, kein s3:PutBucketObjectLockConfiguration für den K10-User (⚠️ prüfen,
-  ob K10 Letzteres für die Validierung braucht).
+  kein s3:BypassGovernanceRetention, kein s3:PutBucketObjectLockConfiguration für den K10-User
+  (laut Doku braucht K10 nur GetBucketObjectLockConfiguration – verifiziert, install/aws/aws_permissions).
 -->

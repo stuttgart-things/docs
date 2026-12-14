@@ -42,11 +42,12 @@ spec:
 ```
 
 ```bash
-kubectl get profiles.config.kio.kasten.io -n kasten-io
+# STATUS-Spalte: Success | Failed – nur Success-Profile verwenden
+kubectl get profiles.config.kio.kasten.io -n kasten-io -w
 
-# Validierungsergebnis von K10 (Erreichbarkeit, Rechte, Bucket)
+# Bei Failed: Fehlerdetails der Validierung
 kubectl get profiles.config.kio.kasten.io s3-primary -n kasten-io \
-  -o jsonpath='{.status}{"\n"}'
+  -o jsonpath='{.status.validation}{"\n"}{.status.error}{"\n"}'
 ```
 ````
 
@@ -66,9 +67,13 @@ Verifiziert:
   credential.secretType AwsAccessKey, objectStore.objectStoreType/name/region/endpoint):
   Beispiel im Kasten-eigenen Repo kastenhq/blueprint-ai (redis-standalone-example/tests/profile.yaml).
 - Helm-Value cacertconfigmap.name / .key: Chart k10 9.0.12 (README + _helpers.tpl).
-- skipSSLVerify: nur in Community-Beispielen gesehen → ⚠️ prüfen https://docs.kasten.io/latest/usage/configuration.html#profile-creation
-- status.validation (Success/Failed): aus Tooling eines Kasten-Engineers (michaelcourcy/kasten-mcp) → ⚠️ prüfen;
-  deshalb auf der Folie bewusst `.status` komplett ausgeben.
+- Doku api/profiles (9.0.12): Secret per `kubectl create secret generic … --type secrets.kanister.io/aws`,
+  Profile-Beispiel identisch aufgebaut; `kubectl get profiles.config.kio.kasten.io -n kasten-io -w` → STATUS Success.
+- objectStore.skipSSLVerify: optional, Default false (Profile API Type). endpoint nur für S3-kompatible Anbieter.
+  region: "Required, if supported by provider. If provider does not support region, pass \"\"".
+  path/pathType optional (werden bei der Validierung generiert).
+- status.validation: Success | Failed ("Only profiles which have status of Success should be used"),
+  status.error: Array der Validierungs-/Initialisierungsfehler.
 
 Weitere objectStoreType-Werte: GCS, Azure (+ VeeamVaultAzure); locationSpec.type außerdem FileStore (NFS/PVC) und VBR.
 Profile und Secret liegen im K10-Namespace; Policies referenzieren das Profile per Name (Thema 4).

@@ -79,4 +79,4 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | 02 Location Profiles & Immutability | ✅ |
 | 03 – 10 | offen |
 
-Versionsstand: Veeam Kasten 9.0.12 (zertifiziertes OpenShift-Operator-Bundle, Channel `stable`).
+Versionsstand: Veeam Kasten 9.0.12 (Snippets gegen docs.kasten.io 9.0.12 geprüft) (zertifiziertes OpenShift-Operator-Bundle, Channel `stable`).
