@@ -59,13 +59,17 @@ Verifiziert (über das Operator-Bundle 9.0.12, dessen CR-spec = Helm-Values):
 - auth.tokenAuth.enabled, auth.basicAuth.enabled / htpasswd / secretName
 - route.* (nur OpenShift)
 
-⚠️ prüfen (docs.kasten.io beim Erstellen nicht erreichbar):
-- Chart-Repo https://charts.kasten.io/ und Chart-Name kasten/k10
-- ingress.create / ingress.class / ingress.host / ingress.tls.enabled (+ ingress.urlPath, Default "k10")
-- Dashboard-URL: https://<host>/k10/#/ bzw. nach port-forward http://127.0.0.1:8080/k10/#/
-- Service-Name "gateway" für den port-forward
-- OIDC: auth.oidcAuth.enabled, providerURL, redirectURL, scopes, clientID, clientSecret/clientSecretName, usernameClaim, groupClaim
-  → https://docs.kasten.io/latest/access/authentication.html
+Verifiziert gegen das Helm-Chart k10 9.0.12 (rancher/partner-charts, appVersion 9.0.12):
+- ingress.create / class / host / urlPath (Default Release-Name) / pathType / tls.enabled / tls.secretName
+- Service "gateway", Port gateway.service.externalPort = 80; NOTES.txt nennt exakt:
+  kubectl --namespace kasten-io port-forward service/gateway 8080:80 → http://127.0.0.1:8080/k10/#/
+- global.persistence: storageClass, size 20Gi, metering.size 2Gi, catalog/jobs/logging.size
+- auth: basicAuth, tokenAuth, oidcAuth, openshift, ldap (genau eine Methode aktiv)
+- Grafana wird nicht mehr mitinstalliert: grafana.dashboards.enabled legt nur Dashboards als ConfigMaps
+  für einen externen Grafana-Sidecar an (→ Thema 10).
+
+⚠️ prüfen: Chart-Repo-URL https://charts.kasten.io/ (Chart-Name k10 verifiziert; Repo-URL aus Kenntnisstand)
+OIDC-Felder (auth.oidcAuth.*) → https://docs.kasten.io/latest/access/authentication.html
 
 Tipp: `helm show values` gegen die Values der Vorversion diffen, bevor man upgradet – Kasten benennt
 Values gelegentlich um bzw. entfernt sie (z. B. Grafana).

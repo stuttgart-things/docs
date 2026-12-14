@@ -44,28 +44,28 @@ spec:
 ```yaml
 apiVersion: apik10.kasten.io/v1alpha1
 kind: K10
-metadata:
-  name: k10
-  namespace: kasten-io
+metadata: { name: k10, namespace: kasten-io }
 spec:                                # = Helm-Values des Charts
   global:
     persistence:
       storageClass: ocs-storagecluster-ceph-rbd
   route:                             # statt ingress.*
     enabled: true
-    tls:
-      enabled: true                  # Edge-Route
+    host: k10.apps.ocp.example.com
+    tls: { enabled: true }           # Edge, Redirect von http
   auth:
     openshift:
-      enabled: true                  # Login via OpenShift OAuth
+      enabled: true
+      dashboardURL: https://k10.apps.ocp.example.com/k10   # Pflicht, endet auf Release-Name
+      openshiftURL: https://api.ocp.example.com:6443
 ```
 ````
 
 <v-clicks>
 <ul class="tips">
   <li>Helm-basierter Operator: <code>spec</code> des <code>K10</code>-CRs = Helm-Values → alles aus der Helm-Folie gilt, nur <code>ingress.*</code> → <code>route.*</code></li>
-  <li>SCCs legt der Operator selbst an – kein <code>oc adm policy add-scc-to-user</code></li>
-  <li><code>installPlanApproval: Manual</code>: Upgrades bewusst freigeben, Upgrade-Pfad in den Release Notes prüfen</li>
+  <li><code>auth.openshift.dashboardURL</code> ist Pflicht und muss auf <code>/k10</code> (Release-Name) enden – sonst bricht das Rendern ab</li>
+  <li>OAuth-ServiceAccount, Redirect-Annotation, Token-Secret und SCCs legt das Chart selbst an</li>
 </ul>
 </v-clicks>
 
@@ -87,12 +87,17 @@ Paketname + catalogSource NICHT raten, sondern per packagemanifest auslesen.
 ⚠️ prüfen: Paketnamen der Free/Terms-Varianten (vermutlich k10-kasten-operator bzw. k10-kasten-operator-term,
 catalogSource certified-operators) – im Kunden-Cluster mit Schritt 1 verifizieren.
 
-⚠️ prüfen: auth.openshift.* – Feldnamen nach Helm-Chart-Doku (Kenntnisstand): auth.openshift.enabled,
-auth.openshift.serviceAccount, auth.openshift.clientSecret / clientSecretName, auth.openshift.dashboardURL,
-auth.openshift.openshiftURL, auth.openshift.insecureCA, auth.openshift.caCertsAutoExtraction.
-Ob in 9.x serviceAccount/dashboardURL automatisch ermittelt werden oder gesetzt werden müssen:
-https://docs.kasten.io/latest/access/authentication.html#openshift-authentication
-(OAuth-Client = ServiceAccount mit serviceaccounts.openshift.io/oauth-redirectreference-Annotation; Dex läuft in K10.)
+auth.openshift.* – verifiziert gegen das Helm-Chart k10 9.0.12 (appVersion 9.0.12, aus rancher/partner-charts,
+vom Hersteller für Rancher veröffentlicht; templates/serviceaccount.yaml, secrets.yaml, k10-config.yaml):
+- dashboardURL ist `required` und muss mit dem Release-Namen enden ("auth.openshift.dashboardURL should end with the K10's release name").
+- Ist serviceAccount leer, legt das Chart einen ServiceAccount mit Annotation
+  serviceaccounts.openshift.io/oauth-redirecturi.dex: <dashboardURL>/dex/callback und ein SA-Token-Secret an.
+  serviceAccount ist nur Pflicht, wenn clientSecret/clientSecretName gesetzt werden.
+- openshiftURL = Issuer des Dex-OpenShift-Connectors (API-Server-URL); weitere Felder: insecureCA,
+  useServiceAccountCA, caCertsAutoExtraction (Default true), usernameClaim (email), groupnameClaim (groups).
+- route.*: enabled, host, path (Default Release-Name), annotations, labels, tls.enabled,
+  tls.insecureEdgeTerminationPolicy (Redirect), tls.termination (edge).
+- installPlanApproval: Manual → Upgrades bewusst freigeben, Upgrade-Pfad in Release Notes prüfen.
 
 Status prüfen: `oc get k10 k10 -n kasten-io -o jsonpath='{.status.conditions}' | jq`
 → Helm-Operator setzt Conditions (Initialized, Deployed, ReleaseFailed …); bei ReleaseFailed steht die Helm-Fehlermeldung im Status.

@@ -83,3 +83,19 @@ src: ./slides/13_install-operator.md
 ---
 src: ./slides/14_primer.md
 ---
+
+---
+src: ./slides/20_section-profiles.md
+---
+
+---
+src: ./slides/21_location-profile.md
+---
+
+---
+src: ./slides/22_object-lock.md
+---
+
+---
+src: ./slides/23_immutability-grenzen.md
+---

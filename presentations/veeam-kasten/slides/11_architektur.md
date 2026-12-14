@@ -57,11 +57,13 @@ Hintergrund:
     repositories.kio.kasten.io: StorageRepository; vault.kio.kasten.io: Passkey)
 - OpenShift: zusätzlich das Console-Plugin "veeam-kasten-console-plugin" (verifiziert im Operator-Bundle 9.0.12).
 
-⚠️ prüfen: Service-Namen und Zuordnung Kind → API-Gruppe stammen aus der 8.x-Doku/meinem Kenntnisstand,
-docs.kasten.io war beim Erstellen nicht erreichbar. Die Befehle auf der Folie liefern die echte Liste
-für die installierte Version – im Zweifel live zeigen.
-⚠️ prüfen: Liste der stateful Services (PVCs) in 9.x – per `kubectl get pvc -n kasten-io` verifizieren.
-⚠️ prüfen: Grafana ist seit 7.5 nicht mehr mitgeliefert (Kenntnisstand) → Thema 10.
+Images im OpenShift-Bundle 9.0.12 (relatedImages, = Komponenten dieser Version):
+aggregatedapis, auth, bloblifecyclemanager, catalog, configmap-reload, controllermanager, crypto, dashboardbff,
+datamover, dex, events, executor, frontend, frsession, garbagecollector, gateway, init, jobs, k10-operator,
+k10tools, kanister, kanister-tools, logging, metering, metric-sidecar, ocpconsoleplugin, prometheus,
+repositories, state, upgrade, vbrintegrationapi.
+PVCs (Chart 9.0.12, global.persistence): catalog, jobs, logging, metering (+ prometheus, falls aktiv).
+⚠️ prüfen: Zuordnung Kind → API-Gruppe aus Kenntnisstand; die Befehle auf der Folie zeigen die echte Liste.
 
 Doku:
 - https://docs.kasten.io/latest/architecture/
