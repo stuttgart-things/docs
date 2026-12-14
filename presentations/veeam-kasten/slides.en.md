@@ -127,3 +127,19 @@ src: ./slides/en/32_export-storageclass.md
 ---
 src: ./slides/en/33_ceph.md
 ---
+
+---
+src: ./slides/en/40_section-policies.md
+---
+
+---
+src: ./slides/en/41_policy-anatomie.md
+---
+
+---
+src: ./slides/en/42_policy-presets.md
+---
+
+---
+src: ./slides/en/43_policy-as-code.md
+---
