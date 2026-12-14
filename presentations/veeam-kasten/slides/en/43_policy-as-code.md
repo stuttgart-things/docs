@@ -75,7 +75,7 @@ expression fails → failurePolicy Fail = deny. Start with [Warn].
 
 GitOps notes:
 - Do not put profile secrets into Git in plain text → Sealed Secrets / External Secrets Operator.
-- K10 writes .status into Policy/Profile; ⚠️ verify Argo CD setting resource.compareoptions ignoreResourceStatusField,
-  to avoid a permanent diff. The docs recommend leaving status out on apply.
+- K10 writes .status into Policy/Profile → Argo CD and Flux: see the next two slides (health checks, status diff).
+  The Kasten docs recommend leaving status out on apply.
 - <Ocp /> OpenShift GitOps (Argo CD) works the same; the application controller needs RBAC on config.kio.kasten.io.
 -->

@@ -143,3 +143,11 @@ src: ./slides/en/42_policy-presets.md
 ---
 src: ./slides/en/43_policy-as-code.md
 ---
+
+---
+src: ./slides/en/44_gitops-argocd.md
+---
+
+---
+src: ./slides/en/45_gitops-flux.md
+---

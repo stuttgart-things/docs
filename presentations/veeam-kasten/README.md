@@ -90,7 +90,7 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | 01 Architektur & Installation (Helm, Operator, Primer, Lizenz, Storage-Grundlagen) | 🔄 |
 | 02 Location Profiles & Immutability | ✅ |
 | 03 Export & Datamover | ✅ |
-| 04 Policies & Policy-as-Code | 🔄 |
+| 04 Policies & Policy-as-Code (inkl. GitOps: Argo CD + Flux) | 🔄 |
 | 05 – 10 | offen |
 
 Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand.
