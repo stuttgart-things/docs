@@ -42,7 +42,7 @@ Für die englische Version in allen `dagger`-Befehlen unten `--slides ./slides.e
 | `<Ocp />` | Badge an OpenShift-spezifischen Inhalten (Titel, Bullets, Agenda) |
 | `class: 'is-ocp'` | ganze Folie OpenShift-spezifisch → roter Rand links, `oc` statt `kubectl` |
 | `<ul class="tips">` | 2–4 Stolperfallen / Best Practices unter dem Snippet |
-| `⚠️ prüfen` / `⚠️ verify` | in den Speaker Notes: nicht gegen die offizielle Doku verifiziert |
+| `⚠️ prüfen` / `⚠️ verify` | in den Speaker Notes: nicht gegen die offizielle Doku verifiziert – gesammelt in [`OFFENE-PUNKTE.md`](./OFFENE-PUNKTE.md) |
 
 ## Live-Dev-Server
 
@@ -87,7 +87,7 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | Thema | Status |
 |-------|--------|
 | 00 Cover, Agenda, Kubernetes vs. OpenShift | ✅ |
-| 01 Architektur & Installation (Helm, Operator, Primer, Lizenz, Storage-Grundlagen) | 🔄 |
+| 01 Architektur & Installation (Helm, Operator, Primer, Lizenz, Storage-Grundlagen) | ✅ |
 | 02 Location Profiles & Immutability | ✅ |
 | 03 Export & Datamover | ✅ |
 | 04 Policies & Policy-as-Code (inkl. GitOps: Argo CD + Flux) | ✅ |
@@ -96,6 +96,8 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | 07 Restore | ✅ |
 | 08 Transforms | ✅ |
 | 09 DR & Multi-Cluster | ✅ |
-| 10 Betrieb (Monitoring, Reports, Troubleshooting) | 🔄 |
+| 10 Betrieb (Monitoring, UWM-Alerts, Reports, Troubleshooting) | ✅ |
+| Abschluss: Q&A + Links | ✅ |
 
-Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand.
+Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand (49 Folien je Sprache, komplett gerendert und auf Überläufe geprüft).
+Offene Prüfpunkte für den Kundentermin: [`OFFENE-PUNKTE.md`](./OFFENE-PUNKTE.md).

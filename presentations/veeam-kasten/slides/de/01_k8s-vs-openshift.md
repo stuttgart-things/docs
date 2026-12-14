@@ -34,5 +34,5 @@ müssen external-snapshotter-CRDs + Controller separat installiert werden.
 
 DeploymentConfigs sind seit OCP 4.14 deprecated – beim Kunden prüfen, ob noch im Einsatz.
 Verifiziert (Chart 9.0.12): OpenShift-Login läuft über Dex (ConfigMap k10-dex, Connector type openshift); SCC kommt aus templates/k10-scc.yaml und wird nur mit scc.create=true angelegt (Default false, per helm template geprüft).
-⚠️ prüfen: Integration in OpenShift-Monitoring (ServiceMonitor / UWM) – Details in Thema 10.
+Integration in OpenShift-Monitoring: offizieller ServiceMonitor + PrometheusRules von docs.kasten.io – Thema 10.
 -->

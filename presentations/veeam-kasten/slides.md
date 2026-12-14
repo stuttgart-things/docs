@@ -243,3 +243,7 @@ src: ./slides/de/103_reports.md
 ---
 src: ./slides/de/104_troubleshooting.md
 ---
+
+---
+src: ./slides/de/110_abschluss.md
+---

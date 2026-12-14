@@ -425,3 +425,14 @@ body > div.fixed.left-0.right-0.top-0.z-20 {
   font-size: 22px !important;
   line-height: 1.5 !important;
 }
+
+/* Abschlussfolie: Link-Liste auf dunklem Cover */
+.slide-cover .cover-links {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: max-content 1fr; gap: 10px 40px;
+  margin: 48px 0 64px 0; font-size: 24px; color: rgba(241, 243, 251, 0.75);
+}
+.slide-cover .cover-links code {
+  font-family: var(--font-mono); font-size: 22px; color: var(--accent);
+  background: transparent; padding: 0;
+}
