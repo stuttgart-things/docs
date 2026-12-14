@@ -223,3 +223,23 @@ src: ./slides/en/92_kdr-restore.md
 ---
 src: ./slides/en/93_export-import.md
 ---
+
+---
+src: ./slides/en/100_section-betrieb.md
+---
+
+---
+src: ./slides/en/101_metriken.md
+---
+
+---
+src: ./slides/en/102_ocp-alerts.md
+---
+
+---
+src: ./slides/en/103_reports.md
+---
+
+---
+src: ./slides/en/104_troubleshooting.md
+---

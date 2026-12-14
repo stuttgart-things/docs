@@ -23,11 +23,11 @@ One runnable snippet per topic plus the pitfalls that come with it. Background a
   <tr><td class="t-slot-num">07</td><td class="t-arrow">→</td><td class="t-slot"><a href="/33">Restore</a></td><td class="t-meta">Clone · data-only · files</td></tr>
   <tr><td class="t-slot-num">08</td><td class="t-arrow">→</td><td class="t-slot"><a href="/37">Transforms</a></td><td class="t-meta">StorageClass · Registry · <Ocp label="Routes" /></td></tr>
   <tr><td class="t-slot-num">09</td><td class="t-arrow">→</td><td class="t-slot"><a href="/40">Disaster Recovery &amp; Multi-Cluster</a></td><td class="t-meta">KDR · Restore · Import</td></tr>
-  <tr><td class="t-slot-num">10</td><td class="t-arrow">→</td><td class="t-slot">Operations: Monitoring, Reports, Troubleshooting</td><td class="t-meta">Prometheus</td></tr>
+  <tr><td class="t-slot-num">10</td><td class="t-arrow">→</td><td class="t-slot"><a href="/44">Operations: Monitoring, Reports, Troubleshooting</a></td><td class="t-meta">Prometheus · <Ocp label="UWM" /> · Debug</td></tr>
 </tbody></table>
 
 <!--
 Flow: 1–3 slides per topic, each with one snippet + pitfalls.
 Red badges = OpenShift-specific parts; the chapters themselves are generic.
-Agenda links will be added once the chapters are final.
+Every row links to its section slide.
 -->

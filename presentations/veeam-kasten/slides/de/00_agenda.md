@@ -23,11 +23,11 @@ Pro Thema ein lauffähiges Snippet und die Stolperfallen dazu. Hintergründe und
   <tr><td class="t-slot-num">07</td><td class="t-arrow">→</td><td class="t-slot"><a href="/33">Restore</a></td><td class="t-meta">Clone · Data-only · Dateien</td></tr>
   <tr><td class="t-slot-num">08</td><td class="t-arrow">→</td><td class="t-slot"><a href="/37">Transforms</a></td><td class="t-meta">StorageClass · Registry · <Ocp label="Routes" /></td></tr>
   <tr><td class="t-slot-num">09</td><td class="t-arrow">→</td><td class="t-slot"><a href="/40">Disaster Recovery &amp; Multi-Cluster</a></td><td class="t-meta">KDR · Restore · Import</td></tr>
-  <tr><td class="t-slot-num">10</td><td class="t-arrow">→</td><td class="t-slot">Betrieb: Monitoring, Reports, Troubleshooting</td><td class="t-meta">Prometheus</td></tr>
+  <tr><td class="t-slot-num">10</td><td class="t-arrow">→</td><td class="t-slot"><a href="/44">Betrieb: Monitoring, Reports, Troubleshooting</a></td><td class="t-meta">Prometheus · <Ocp label="UWM" /> · Debug</td></tr>
 </tbody></table>
 
 <!--
 Ablauf: pro Thema 1–3 Folien, jeweils ein Snippet + Stolperfallen.
 Rote Badges = OpenShift-spezifische Anteile; die Kapitel selbst sind generisch.
-Agenda-Links werden ergänzt, sobald die Kapitel stehen.
+Jede Zeile verlinkt auf die Section-Folie des Themas.
 -->

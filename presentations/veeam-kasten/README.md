@@ -95,7 +95,7 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | 06 BlueprintBindings | ✅ |
 | 07 Restore | ✅ |
 | 08 Transforms | ✅ |
-| 09 DR & Multi-Cluster | 🔄 |
-| 10 | offen |
+| 09 DR & Multi-Cluster | ✅ |
+| 10 Betrieb (Monitoring, Reports, Troubleshooting) | 🔄 |
 
 Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand.
