@@ -151,3 +151,19 @@ src: ./slides/de/44_gitops-argocd.md
 ---
 src: ./slides/de/45_gitops-flux.md
 ---
+
+---
+src: ./slides/de/50_section-kanister.md
+---
+
+---
+src: ./slides/de/51_hooks-app-konsistent.md
+---
+
+---
+src: ./slides/de/52_logische-backups.md
+---
+
+---
+src: ./slides/de/53_blueprint-lifecycle.md
+---
