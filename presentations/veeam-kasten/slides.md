@@ -179,3 +179,19 @@ src: ./slides/de/61_binding-selektoren.md
 ---
 src: ./slides/de/62_binding-operator.md
 ---
+
+---
+src: ./slides/de/70_section-restore.md
+---
+
+---
+src: ./slides/de/71_restoreaction.md
+---
+
+---
+src: ./slides/de/72_restore-varianten.md
+---
+
+---
+src: ./slides/de/73_file-recovery.md
+---

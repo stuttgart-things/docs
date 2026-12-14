@@ -92,7 +92,8 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | 03 Export & Datamover | ✅ |
 | 04 Policies & Policy-as-Code (inkl. GitOps: Argo CD + Flux) | ✅ |
 | 05 Kanister & Blueprints | ✅ |
-| 06 BlueprintBindings | 🔄 |
-| 07 – 10 | offen |
+| 06 BlueprintBindings | ✅ |
+| 07 Restore | 🔄 |
+| 08 – 10 | offen |
 
 Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand.
