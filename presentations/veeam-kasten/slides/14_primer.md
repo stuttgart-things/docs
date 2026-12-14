@@ -27,7 +27,7 @@ kubectl get events -n kasten-io --sort-by=.lastTimestamp | tail
 <ul class="tips">
   <li>Job läuft per Default im Namespace <code>default</code> → mit <code>-n</code> umlenken; legt temporär SA + ClusterRoleBinding an</li>
   <li>Image-Tag kommt aus dem Helm-Repo, nicht aus der URL – Air-Gapped: <code>-i &lt;registry&gt;/k10tools:9.0.12</code></li>
-  <li><code>csi -s &lt;sc&gt;</code> ist der wertvolle Test: findet fehlende <code>k10.kasten.io/is-snapshot-class</code>-Annotation (→ Thema 3)</li>
+  <li><code>csi -s &lt;sc&gt;</code> ist der wertvolle Test: findet fehlende <code>k10.kasten.io/is-snapshot-class</code>-Annotation (→ nächste Folien)</li>
   <li><Ocp /> StorageClass <code>ocs-storagecluster-ceph-rbd</code>; Status zusätzlich über <code>oc get k10 k10 -n kasten-io</code></li>
 </ul>
 </v-clicks>

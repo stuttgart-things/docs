@@ -111,3 +111,19 @@ src: ./slides/22_object-lock.md
 ---
 src: ./slides/23_immutability-grenzen.md
 ---
+
+---
+src: ./slides/30_section-export.md
+---
+
+---
+src: ./slides/31_export-mechanik.md
+---
+
+---
+src: ./slides/32_export-storageclass.md
+---
+
+---
+src: ./slides/33_ceph.md
+---

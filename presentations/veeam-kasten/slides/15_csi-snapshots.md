@@ -67,5 +67,5 @@ kubernetes-csi/external-snapshotter und werden von der Distribution oder manuell
 ⚠️ prüfen beim Kunden (ODF): Namen der mitgelieferten Klassen, typisch ocs-storagecluster-rbdplugin-snapclass /
 ocs-storagecluster-cephfsplugin-snapclass – mit `oc get volumesnapshotclass` verifizieren.
 Ceph: K10 unterstützt RBD und CephFS über CSI; Rook erst ab v1.3.0.
-Details zu Export-Mechanik, VolumeSnapshotClass-Tuning und Storage-spezifischen Optionen → Thema 3.
+Details zu Export-Mechanik, Export-StorageClass und Ceph-spezifischen Optionen → Thema 3 (Export & Datamover).
 -->
