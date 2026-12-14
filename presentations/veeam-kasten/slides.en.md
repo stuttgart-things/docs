@@ -207,3 +207,19 @@ src: ./slides/en/81_transformset.md
 ---
 src: ./slides/en/82_transforms-anwenden.md
 ---
+
+---
+src: ./slides/en/90_section-dr.md
+---
+
+---
+src: ./slides/en/91_kdr-aktivieren.md
+---
+
+---
+src: ./slides/en/92_kdr-restore.md
+---
+
+---
+src: ./slides/en/93_export-import.md
+---
