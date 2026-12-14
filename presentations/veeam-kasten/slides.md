@@ -195,3 +195,15 @@ src: ./slides/de/72_restore-varianten.md
 ---
 src: ./slides/de/73_file-recovery.md
 ---
+
+---
+src: ./slides/de/80_section-transforms.md
+---
+
+---
+src: ./slides/de/81_transformset.md
+---
+
+---
+src: ./slides/de/82_transforms-anwenden.md
+---
