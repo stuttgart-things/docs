@@ -69,7 +69,15 @@ src: ./slides/de/10_section-architektur.md
 ---
 
 ---
+src: ./slides/de/10b_snapshot-kein-backup.md
+---
+
+---
 src: ./slides/de/11_architektur.md
+---
+
+---
+src: ./slides/de/11b_ressourcen-landkarte.md
 ---
 
 ---
@@ -93,6 +101,10 @@ src: ./slides/de/16_storage-arten.md
 ---
 
 ---
+src: ./slides/de/16b_nfs-ohne-snapshots.md
+---
+
+---
 src: ./slides/de/17_lizenzierung.md
 ---
 
@@ -113,11 +125,23 @@ src: ./slides/de/23_immutability-grenzen.md
 ---
 
 ---
+src: ./slides/de/23b_ransomware.md
+---
+
+---
+src: ./slides/de/23c_veeam-repository.md
+---
+
+---
 src: ./slides/de/30_section-export.md
 ---
 
 ---
 src: ./slides/de/31_export-mechanik.md
+---
+
+---
+src: ./slides/de/31b_pvc-daten.md
 ---
 
 ---
@@ -137,7 +161,19 @@ src: ./slides/de/41_policy-anatomie.md
 ---
 
 ---
+src: ./slides/de/41b_retention.md
+---
+
+---
+src: ./slides/de/41c_ad-hoc-backup.md
+---
+
+---
 src: ./slides/de/42_policy-presets.md
+---
+
+---
+src: ./slides/de/42b_plattform-vs-team.md
 ---
 
 ---
@@ -189,6 +225,10 @@ src: ./slides/de/71_restoreaction.md
 ---
 
 ---
+src: ./slides/de/71b_restore-fallen.md
+---
+
+---
 src: ./slides/de/72_restore-varianten.md
 ---
 
@@ -225,11 +265,27 @@ src: ./slides/de/93_export-import.md
 ---
 
 ---
+src: ./slides/de/93b_gitops-dr-grundsatz.md
+---
+
+---
+src: ./slides/de/93c_gitops-dr-flux.md
+---
+
+---
+src: ./slides/de/93d_gitops-dr-argo.md
+---
+
+---
 src: ./slides/de/100_section-betrieb.md
 ---
 
 ---
 src: ./slides/de/101_metriken.md
+---
+
+---
+src: ./slides/de/101b_export-alerts.md
 ---
 
 ---
@@ -242,6 +298,14 @@ src: ./slides/de/103_reports.md
 
 ---
 src: ./slides/de/104_troubleshooting.md
+---
+
+---
+src: ./slides/de/104b_restore-tests.md
+---
+
+---
+src: ./slides/de/104c_werkzeuge.md
 ---
 
 ---
@@ -282,6 +346,14 @@ src: ./slides/de/128_s4-vault-restore-logik.md
 
 ---
 src: ./slides/de/129_s4-vault-schritte.md
+---
+
+---
+src: ./slides/de/109_top-tipps-1.md
+---
+
+---
+src: ./slides/de/109b_top-tipps-2.md
 ---
 
 ---

@@ -446,3 +446,8 @@ body > div.fixed.left-0.right-0.top-0.z-20 {
 .glossary td.g-ex code     { display: inline-block; font-size: 16px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
 .glossary td code          { font-size: 18px; }
 .glossary .ref             { font-family: var(--font-mono); font-size: 15px; color: var(--fg-faint); white-space: nowrap; }
+
+/* Top-Tipps (Fazit) */
+.tips-table tbody td { font-size: 24px; padding: 12px 18px 12px 0; }
+.tips-table td.col-topic { width: auto; font-size: 20px; }
+.tips-table .ref { font-size: 16px; text-align: right; }
