@@ -38,8 +38,10 @@ Building blocks:
    (Ingress hostnames, external connections, jobs → transforms/filters, Topic 7/8). Delete the namespace afterwards.
 3. ValidateAction on an exported RestorePoint: Metadata Only (verifyFilesPercent: 0) or Full Data Scan (100) –
    checks readability in the repository, does not start the app. Can be created manually.
-   The policy schema also contains validateParameters (kubectl explain, 9.0.12) – ⚠️ verify: not described in the
-   API docs; whether a scheduled validate action in policies is supported, ask Veeam support.
+   Verified in the test cluster (K10 9.0.12, 2026-12-15): manual ValidateAction on an exported RestorePoint with volumeDataCheckOptions.verifyFilesPercent: "100"
+   (string!) → Complete, result per volume in status.actionDetails.volumeDataCheckResult (errCount, readFileCount).
+   A policy with `- action: validate` is accepted (validation Success), Kasten orders it before the export – but no
+   ValidateAction is created. Undocumented → do not rely on it for restore tests; ask Veeam support if needed.
 Verification (examples): psql -c "select count(*) from orders" against an expected value; max(created_at) >= yesterday;
 sha256sum samples for files. Failure → exit code ≠ 0 → kube_job_status_failed → alert.
 DR drill: scenario (cluster gone), roles, RTO/RPO timing, written record, lessons learned – relevant for public-sector

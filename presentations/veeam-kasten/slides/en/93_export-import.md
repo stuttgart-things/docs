@@ -49,7 +49,8 @@ Verified against docs.kasten.io 9.0.12 (usage/migration, api/policies, api/actio
 - receiveString: `kubectl get -n mysql exportactions.actions.kio.kasten.io <name> -ojsonpath="{.spec.receiveString}"`;
   no longer retrievable once the ExportAction is deleted. The dashboard shows the string when creating the export policy.
   Label k10.kasten.io/policyName on policy-created ExportActions is documented in api/actions.
-  ⚠️ verify: whether the string stays constant per policy.
+  Verified in the test cluster (K10 9.0.12, 2026-12-15): the string stays constant per export policy (all ExportActions identical) and is also stored in the
+  policy itself: spec.actions[export].exportParameters.receiveString.
 - Import policy: action import with importParameters {profile, receiveString}; frequency = how often the storage is
   checked for new data (several RPs per run possible). Optional action restore with restoreParameters: dataOnly,
   volumeClones, restoreClusterResources, filters, transforms (inline or transformSetRef), targetNamespace (default:

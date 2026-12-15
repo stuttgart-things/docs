@@ -31,8 +31,8 @@ Principle: Git is the source of the desired state of the manifests; Kasten only 
 
 Logical backup (Blueprint, scenario S3): start the app from Git (empty DB, schema possibly from the app), then a
 RestoreAction with dataOnly: true → the Kanister restore phase loads the dump via pg_restore/psql.
-⚠️ verify: dataOnly with a pure Blueprint backup (no PVC snapshot) in the test cluster – does Kasten run the
-Blueprint's restore action? Alternative: restore with an includeResources filter on the Blueprint artifact.
+Verified in the test cluster (K10 9.0.12, 2026-12-15): dataOnly with a pure Blueprint backup (PVC excluded via filter) works – Kasten restarts the
+workload, the Blueprint's restore action loads the dump (dropped table is back).
 
 Volume snapshot: Kasten does not fill an existing PVC – it creates one from the snapshot/export (or deletes and
 recreates it with dataOnly, docs: "Data-Only Restore follows delete and restore from backup approach for the PVCs").

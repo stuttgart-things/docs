@@ -66,8 +66,8 @@ So ist die RestoreAction kein Dauerzustand: sie entsteht einmal, wenn der DR-Clu
 - Flux Kustomization v1: dependsOn, wait (Health aller angewendeten Objekte, inkl. Jobs → Complete), timeout.
 - Job: eigenes Image mit sh + kubectl, restartPolicy: Never, backoffLimit: 0. ServiceAccount braucht
   get/list restorepoints (apps.kio.kasten.io) und create/get restoreactions (actions.kio.kasten.io) im Namespace
-  – z. B. RoleBinding auf die Kasten-ClusterRole k10-basic. ⚠️ prüfen: Rechte von k10-basic im Testcluster
-  (kubectl auth can-i --as=system:serviceaccount:shop:kasten-restore create restoreactions.actions.kio.kasten.io -n shop).
+  – RoleBinding auf die Kasten-ClusterRole k10-basic reicht (Im Testcluster geprüft (K10 9.0.12, 2026-12-15): get/list restorepoints, create/get
+  restoreactions, create runactions → yes).
 - Im DR-Cluster stammen die RestorePoints aus dem Import (Import-Policy, Folie davor) – Label k10.kasten.io/exportProfile
   filtert auf exportierte Stände. ⚠️ prüfen: Labels importierter RestorePoints.
 - kubectl wait mit jsonpath auf Aggregated APIs: State-Werte Pending, Running, Complete, Failed.

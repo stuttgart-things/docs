@@ -16,7 +16,7 @@ kubectl get restorepoints.apps.kio.kasten.io -n shop --sort-by=.metadata.creatio
 # exported only (backup in the profile) – local snapshots are separate restore points
 kubectl get restorepoints.apps.kio.kasten.io -n shop -l k10.kasten.io/exportProfile
 
-# target namespace for a clone restore
+# optional – otherwise Kasten creates the target namespace (with the source's labels)
 kubectl create namespace shop-restore
 ```
 
@@ -72,6 +72,7 @@ Verified against docs.kasten.io 9.0.12 (api/actions RestoreAction, api/restorepo
 - App deleted? The RestorePointContent (cluster-scoped) remains; create a new RestorePoint with spec.restorePointContentRef
   in the target namespace → then as above.
 - Optionally run a ValidateAction before the restore (verifyFilesPercent 100 = full data scan, 0 = metadata only, failFast).
-- ⚠️ verify: whether the target namespace must exist beforehand – the RestoreAction lives in it, so yes for kubectl;
-  the dashboard creates it itself (phase-lifecycle restore step 1 "Creates the target namespace").
+- Verified in the test cluster (K10 9.0.12, 2026-12-15): the target namespace does NOT have to exist – the RestoreAction can be created via kubectl in a
+  missing namespace, Kasten creates it (phase-lifecycle step 1) and copies the source namespace's labels
+  (incl. policy selector labels like backup: hourly → the clone falls under the same policy).
 -->

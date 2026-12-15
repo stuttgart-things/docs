@@ -11,10 +11,10 @@ meta: 'Topic 10 · Operations'
 ```bash
 # k10tools – checks & diagnostics (image matching the Kasten version)
 k10tools primer                                  # cluster check: CSI, snapshot classes, RBAC
-k10tools primer storage check csi -s <sc>        # round trip PVC → snapshot → restore
-k10tools debug backupactions -n shop             # details of failed backups
+k10tools primer storage check csi -f csi.yaml   # round trip PVC → snapshot → restore (storage_class: <sc>)
+k10tools debug backupactions                     # all BackupActions as JSON
 k10tools repository inventory                    # read-only: what is in the repository?
-k10tools k10genericbackup inject -n shop         # sidecar for Generic Storage Backup
+k10tools k10genericbackup inject deployment writer -n shop   # sidecar for Generic Storage Backup
 
 # kanctl – Kanister: test Blueprints without a Kasten policy
 kanctl create actionset --action backup --namespace kasten-io \
@@ -34,7 +34,10 @@ storage check {csi,awsebs,azure,gcepd,vsphere,blockmount}, vsphere-config, upgra
 backupactions, node, applications, ca-certificate), repository (inventory read-only; cleanup deletes orphans, -d dry run),
 k10genericbackup (inject, uninject), openshift (prepare-install, extract-certificates), provider-snapshots, frs.
 Usually run as a pod: kubectl run k10tools --image=gcr.io/kasten-images/k10tools:9.0.12 … or via k10_primer.sh (Topic 1).
-⚠️ verify: exact flags of k10tools primer storage check csi (-s) and debug backupactions (-n) in the deployed version (k10tools <cmd> --help).
+Verified in the test cluster (K10 9.0.12, 2026-12-15) (k10tools:9.0.12, binary /k10tools): primer storage check csi reads parameters from -f <yaml>
+(template: k10tools primer storage check csi config-yaml → storage_class, run_as_user); no -s. debug backupactions has
+no flags of its own (prints all BackupActions as JSON). k10genericbackup inject {all|deployment|statefulset|deploymentconfig} [NAME] -n <ns>.
+The shell script k10_primer.sh (Topic 1) has its own syntax (csi -s <sc>). kanctl is not in the k10tools image.
 
 kanctl: CLI from the Kanister project (github.com/kanisterio/kanister) – create ActionSets and validate Blueprints
 (kanctl validate). In Kasten environments only for developing/debugging Blueprints; in operation Kasten drives the ActionSets.

@@ -70,8 +70,8 @@ Verified against docs.kasten.io 9.0.12 (operating/admission_controller, usage/ap
 Snippet tested: CEL expressions evaluated with cel-go against sample objects (export to s3-immutable → allowed,
 no export / other profile → denied, presetRef → allowed, k10-* → not checked).
 ValidatingAdmissionPolicy is GA in admissionregistration.k8s.io/v1 from Kubernetes 1.30 (OpenShift 4.17).
-⚠️ verify in the cluster: Policy CRD schema (preserve-unknown-fields?) – with exportParameters missing, the
-expression fails → failurePolicy Fail = deny. Start with [Warn].
+Verified in the test cluster (K10 9.0.12, 2026-12-15): the Policy CRD has a fixed schema (no preserve-unknown-fields, exportParameters is a typed object) → CEL
+knows the fields. Without exportParameters an access without has() still fails → failurePolicy Fail = deny. Start with [Warn].
 
 GitOps notes:
 - Do not put profile secrets into Git in plain text → Sealed Secrets / External Secrets Operator.

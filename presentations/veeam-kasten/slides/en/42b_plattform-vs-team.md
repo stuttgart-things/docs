@@ -46,7 +46,8 @@ Service classes = one policy per label value (or PolicyPreset + Policy, previous
   selector:
     matchLabels: { backup: hourly }
 Namespace labels can be used in policy selectors (Kasten matches labels of the app's namespace).
-⚠️ verify: policy selector matchLabels on a self-set namespace label (backup: hourly) in the test cluster.
+Verified in the test cluster (K10 9.0.12, 2026-12-15): matchLabels on a self-set namespace label selects the namespace. Caution: a restored clone
+inherits the source namespace's labels and therefore also falls under the policy.
 
 Split:
 - Platform: operating Kasten, storage, snapshot classes, Location Profiles, standard policies, monitoring/alerting,

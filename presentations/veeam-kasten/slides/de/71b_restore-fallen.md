@@ -11,7 +11,7 @@ meta: 'Thema 7 · Restore'
 <table class="mapping" style="margin-top: 16px;">
   <thead><tr><th style="width:30%">Situation</th><th>Was passiert / was tun</th></tr></thead>
   <tbody>
-    <tr><td class="col-aspect">Restore nach <code>shop-restore</code></td><td>RestoreAction liegt im <b>Ziel</b>-Namespace, <code>subject</code> zeigt auf den RestorePoint im Quell-Namespace – der bleibt dort</td></tr>
+    <tr><td class="col-aspect">Restore nach <code>shop-restore</code></td><td>RestoreAction im <b>Ziel</b>-Namespace – Kasten legt ihn an und <b>kopiert die Namespace-Labels</b> (Policy-Selektor greift auch dort); RestorePoint bleibt in der Quelle</td></tr>
     <tr><td class="col-aspect">Feste Namen &amp; Adressen</td><td>Ingress-Hostname, Route, LoadBalancer-IP, externe DB-URL kollidieren mit dem Original → per Transform ändern (Thema 8) oder ausfiltern</td></tr>
     <tr><td class="col-aspect">Quell-Namespace gelöscht</td><td>RestorePoints weg, <b>RestorePointContent bleibt</b> → Namespace anlegen, RestorePoint aus dem Content erzeugen</td></tr>
     <tr><td class="col-aspect">Kasten / Cluster weg</td><td>Nur noch der Export im Location Profile zählt → Import (Thema 9)</td></tr>
