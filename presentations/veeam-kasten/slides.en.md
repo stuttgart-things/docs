@@ -245,5 +245,89 @@ src: ./slides/en/104_troubleshooting.md
 ---
 
 ---
+src: ./slides/en/120_section-szenarien.md
+---
+
+---
+src: ./slides/en/121_szenarien-uebersicht.md
+---
+
+---
+src: ./slides/en/122_s1-ressourcen.md
+---
+
+---
+src: ./slides/en/123_s2-granular-filter.md
+---
+
+---
+src: ./slides/en/124_s2-granular-schritte.md
+---
+
+---
+src: ./slides/en/125_s3-postgres-ablauf.md
+---
+
+---
+src: ./slides/en/126_s3-postgres-schritte.md
+---
+
+---
+src: ./slides/en/127_s4-vault-warum.md
+---
+
+---
+src: ./slides/en/128_s4-vault-restore-logik.md
+---
+
+---
+src: ./slides/en/129_s4-vault-schritte.md
+---
+
+---
 src: ./slides/en/110_abschluss.md
+---
+
+---
+src: ./slides/en/130_section-glossar.md
+---
+
+---
+src: ./slides/en/131_glossar-api-gruppen.md
+---
+
+---
+src: ./slides/en/132_glossar-begriffe-1.md
+---
+
+---
+src: ./slides/en/133_glossar-begriffe-2.md
+---
+
+---
+src: ./slides/en/134_glossar-config.md
+---
+
+---
+src: ./slides/en/135_glossar-config-sicherheit.md
+---
+
+---
+src: ./slides/en/136_glossar-actions-1.md
+---
+
+---
+src: ./slides/en/137_glossar-actions-2.md
+---
+
+---
+src: ./slides/en/138_glossar-apps-daten.md
+---
+
+---
+src: ./slides/en/139_glossar-dr-kanister.md
+---
+
+---
+src: ./slides/en/140_glossar-multicluster.md
 ---

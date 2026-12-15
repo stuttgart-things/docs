@@ -190,7 +190,7 @@ body > div.fixed.left-0.right-0.top-0.z-20 {
 }
 .agenda tr            { border-top: 1px solid var(--rule); }
 .agenda tr:last-child { border-bottom: 1px solid var(--rule); }
-.agenda td            { padding: 14px 18px 14px 0; vertical-align: middle; }
+.agenda td            { padding: 9px 18px 9px 0; vertical-align: middle; }
 
 .agenda .t-slot-num {
   width: 80px; font-family: var(--font-mono);
@@ -211,7 +211,7 @@ body > div.fixed.left-0.right-0.top-0.z-20 {
   font-size: 22px; font-weight: 500; color: var(--fg);
 }
 .agenda .t-meta {
-  width: 22%; text-align: right;
+  width: 22%; text-align: right; white-space: nowrap;
   font-family: var(--font-mono); font-size: 16px; color: var(--fg-muted);
 }
 .agenda tr.is-break .t-time,
@@ -436,3 +436,13 @@ body > div.fixed.left-0.right-0.top-0.z-20 {
   font-family: var(--font-mono); font-size: 22px; color: var(--accent);
   background: transparent; padding: 0;
 }
+
+/* Glossar (Anhang): kompakte Variante der Mapping-Tabelle */
+.glossary                  { margin-top: 8px; }
+.glossary thead th         { padding-bottom: 12px; font-size: 15px; }
+.glossary tbody td         { padding: 13px 18px 13px 0; font-size: 21px; line-height: 1.35; }
+.glossary td.g-term        { font-family: var(--font-mono); font-weight: 600; font-size: 19px; color: var(--fg); }
+.glossary td.g-term small  { display: block; margin-top: 4px; font-weight: 400; font-size: 14px; color: var(--fg-faint); letter-spacing: 0.02em; }
+.glossary td.g-ex code     { display: inline-block; font-size: 16px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+.glossary td code          { font-size: 18px; }
+.glossary .ref             { font-family: var(--font-mono); font-size: 15px; color: var(--fg-faint); white-space: nowrap; }

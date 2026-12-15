@@ -21,6 +21,7 @@ Inhalte liegen im Git; `package.json`, `node_modules/`, `pnpm-lock.yaml` und `di
 │   └── en/          # dieselben Dateinamen auf Englisch
 ├── layouts/         # Vue-Layouts (cover, default, section) – aus python-netzwerk übernommen
 ├── components/      # Ocp.vue – OpenShift-Badge: <Ocp /> bzw. <Ocp label="ODF" />
+├── glossar.py       # erzeugt die Glossar-Folien 130–140 (DE+EN) aus einer Quelle
 ├── setup/           # main.ts (lädt style.css), shiki.ts (dunkles Code-Theme), mermaid.ts (Diagramm-Farben)
 ├── style.css        # Hausstil (Kasten-Grün als Akzent, OpenShift-Rot nur für Markierungen)
 ├── theme.json       # lokale Theme-Metadaten (Fonts, Aspect Ratio)
@@ -34,6 +35,11 @@ Jede Folie existiert unter **gleichem Dateinamen** in `slides/de/` und `slides/e
 beiden Sprachen nachziehen (Snippets/Code identisch, nur Text, Code-Kommentare und Notes übersetzt).
 Für die englische Version in allen `dagger`-Befehlen unten `--slides ./slides.en.md` statt `./slides.md`
 übergeben (das Modul schreibt die Datei im Container als `slides.md`, die relativen `src:`-Pfade bleiben gültig).
+
+### Glossar
+
+Die Folien `slides/de|en/130–140_*glossar*` werden von `glossar.py` erzeugt – Begriffe, Beispiele und Notes dort pflegen und
+`python3 glossar.py` laufen lassen, nicht die erzeugten Dateien bearbeiten.
 
 ### Konventionen
 
@@ -97,7 +103,10 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | 08 Transforms | ✅ |
 | 09 DR & Multi-Cluster | ✅ |
 | 10 Betrieb (Monitoring, UWM-Alerts, Reports, Troubleshooting) | ✅ |
+| 11 Praxis-Szenarien (Ressourcen ohne PVC, Granular Restore, PostgreSQL-Blueprint, Vault-Raft-Blueprint) | ✅ |
 | Abschluss: Q&A + Links | ✅ |
+| Anhang: Glossar – alle 44 Kinds aus 11 API-Gruppen + Begriffe, mit Mini-Beispielen (aus `glossar.py`) | ✅ |
 
-Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand (49 Folien je Sprache, komplett gerendert und auf Überläufe geprüft).
+Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand (70 Folien je Sprache, komplett gerendert und auf Überläufe geprüft).
+Die Szenarien in Thema 11 sind im Lab getestet; die Manifeste liegen in [`stuttgart-things/platform-engineering-showcase/kasten`](https://github.com/stuttgart-things/platform-engineering-showcase/tree/main/kasten).
 Offene Prüfpunkte für den Kundentermin: [`OFFENE-PUNKTE.md`](./OFFENE-PUNKTE.md).
