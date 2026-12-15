@@ -30,15 +30,18 @@ spec:                                # Policy: protect manifests, NFS PVC delibe
 <v-clicks>
 <ul class="tips">
   <li>Simple NFS provisioners cannot snapshot, enterprise NFS (e.g. NetApp Trident) can – start with <code>kubectl get volumesnapshotclass</code></li>
-  <li>Without a matching VolumeSnapshotClass snapshot operations <b>fail</b> – try it once and document the result</li>
+  <li>One PVC without a VolumeSnapshotClass fails the <b>whole</b> BackupAction – no restore point, export skipped</li>
+  <li>Restore into a new namespace: excluded PVCs must exist there <b>beforehand</b>, otherwise it fails</li>
 </ul>
 </v-clicks>
 
 <!--
 Verified against docs.kasten.io 9.0.12 (install/storage, install/generic, install/shareable-volume):
 - install/storage: "if no VolumeSnapshotClass or more than one has the Veeam Kasten annotation, snapshot operations will fail."
-  ⚠️ verify: exact behaviour of a policy with mixed PVCs (whole BackupAction fails vs. warning per volume)
-  in the test cluster – record the result in the runbook so nobody believes the NFS data is included.
+  Verified in the test cluster (K10 9.0.12, 2026-12-15): namespace with NFS PVC (with snapshot class) + openebs-hostpath PVC (without) → BackupAction Failed
+  ("Volume Snapshots are not supported for this storage provider"), no restore point, ExportAction Skipped – after retries.
+  With excludeResources on the PVC: Complete. A restore into a new namespace then fails: "All the excluded PVCs must
+  already be there in the target namespace" → create the PVC first (or via the storage restore), then Complete.
 - Generic Storage Backup: activation token from Veeam support per cluster (genericStorageBackup.token, cluster ID = UID
   of namespace default), sidecar kanister-sidecar via webhook (injectGenericVolumeBackupSidecar.enabled=true) or
   k10tools k10genericbackup inject; workload annotation k10.kasten.io/forcegenericbackup: "true".

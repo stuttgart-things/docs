@@ -68,10 +68,9 @@ Verifiziert gegen docs.kasten.io 9.0.12 (api/transformsets, api/transforms):
 - test ohne value/regex = Element existiert. Schlägt test fehl, wird der Rest DIESES Transform-Dokuments übersprungen,
   das nächste läuft weiter. Andere Fehler (z. B. replace auf nicht existierenden Pfad) ⇒ Restore schlägt fehl.
   Deshalb test vor replace bei optionalen Feldern (Route ohne spec.host bekommt generierten Host).
-- ⚠️ prüfen: subject nur mit group (apps) – Doku verlangt "at least one resource specified"/"at least one filter";
-  Beispiel nutzt immer resource. Im Zweifel je Typ ein Transform (deployments, statefulsets).
-- ⚠️ prüfen: Wildcard-Pfad mit replace auf Container ohne Treffer – laut Doku "replace … operate only on path string
-  elements that match the regular expression"; im Dashboard per "Test operation" verifizieren.
+- Im Testcluster geprüft (K10 9.0.12, 2026-12-15): subject nur mit group (apps), ohne resource, ist gültig und greift auf Deployments (Image umgeschrieben).
+- Im Testcluster geprüft (K10 9.0.12, 2026-12-15): replace mit Wildcard-Pfad ohne Treffer (/spec/template/spec/containers/*/workingDir, nicht gesetzt) wird
+  ohne Fehler übersprungen – der Restore läuft durch. In RestoreAction.spec.transforms braucht transformSetRef zusätzlich json: [].
 - Grenzen (usage/restore): PVC-Größe per Transform ändern wird nicht unterstützt; Owner References gehen verloren,
   wenn ein Transform den Namen auf generateName ändert.
 - Dashboard: Transform Sets-Seite mit "Test operation"/"Test all operations" gegen Beispielressourcen und Import aus

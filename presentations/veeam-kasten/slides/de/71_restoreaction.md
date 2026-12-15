@@ -16,7 +16,7 @@ kubectl get restorepoints.apps.kio.kasten.io -n shop --sort-by=.metadata.creatio
 # Nur exportierte (Backup im Profile) – lokale Snapshots sind eigene Restore Points
 kubectl get restorepoints.apps.kio.kasten.io -n shop -l k10.kasten.io/exportProfile
 
-# Ziel-Namespace für einen Clone-Restore
+# optional – sonst legt Kasten den Ziel-Namespace selbst an (mit den Labels der Quelle)
 kubectl create namespace shop-restore
 ```
 
@@ -72,6 +72,7 @@ Verifiziert gegen docs.kasten.io 9.0.12 (api/actions RestoreAction, api/restorep
 - App gelöscht? RestorePointContent (cluster-scoped) bleibt; neuen RestorePoint mit spec.restorePointContentRef im
   Ziel-Namespace anlegen → dann wie oben.
 - Vor dem Restore optional ValidateAction (verifyFilesPercent 100 = Full Data Scan, 0 = Metadata Only, failFast).
-- ⚠️ prüfen: ob der Ziel-Namespace vorher existieren muss – die RestoreAction lebt in ihm, also ja für kubectl;
-  das Dashboard legt ihn selbst an (phase-lifecycle Restore Schritt 1 "Creates the target namespace").
+- Im Testcluster geprüft (K10 9.0.12, 2026-12-15): der Ziel-Namespace muss NICHT existieren – die RestoreAction lässt sich per kubectl auch in einem
+  fehlenden Namespace anlegen, Kasten erzeugt ihn (phase-lifecycle Schritt 1) und kopiert die Labels des Quell-Namespace
+  (inkl. Policy-Selektor-Labels wie backup: hourly → der Klon fällt unter dieselbe Policy).
 -->

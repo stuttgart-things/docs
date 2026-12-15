@@ -65,8 +65,7 @@ Verifiziert gegen docs.kasten.io 9.0.12 (operating/monitoring, operating/monitor
   Alert-Regel KastenBackupJobsWithFailures. profiles_count/policies_count wörtlich aus "Status Metrics".
   export_storage_size_bytes{type=logical|physical}: "deduplication ratio is calculated by logical / physical".
   Alle Queries mit promql-parser syntaktisch geprüft.
-- Weitere nützliche: compliance_count (States NotCompliant/Unmanaged; ⚠️ prüfen: Label-Name "state" – nur für
-  mc_compliance_count dokumentiert), metering_license_compliance_status (1 = compliant), jobs_duration,
+- Weitere nützliche: compliance_count (Label state = Compliant/NotCompliant/Unmanaged – im Testcluster bestätigt), metering_license_compliance_status (1 = compliant), jobs_duration,
   repository_data_procedure_total{status!="success",operation="maintenance_full"} (fehlgeschlagene Repo-Wartung),
   data_operation_* (Durchsatz pro PVC/StorageClass/Profile).
 - Grafana: seit 7.5.0 entfernt (Release Notes). grafana.dashboards.enabled → Dashboards als ConfigMaps für den

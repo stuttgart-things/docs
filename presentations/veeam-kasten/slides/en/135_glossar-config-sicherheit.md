@@ -25,7 +25,7 @@ StorageSecurityContext(Binding): docs.kasten.io/latest/api/storagesecuritycontex
 Fields via `kubectl explain`: security.userId/groupId/supplementalGroups; subjects[].kind/name/namespace.
 ActionPodSpec(Binding): present in the cluster in 9.0.12 (schema: "ephemeral pod specs"; options[].podType/resources/envVars,
 actionPodSpecRef), but not in the API docs – use only after checking with support. Names in the example are placeholders.
-⚠️ verify: valid values for podType – not documented.
+podType is a free string (CRD: minLength 1, no enum) – valid values not documented, ask support.
 Passkey: docs.kasten.io/latest/operating/passkey – cluster-scoped, the last valid passkey cannot be deleted.
 In the lab: one passkey k10MasterKey (VALID true). KDR recovery needs the passphrase/KMS access – keep it separate.
 -->

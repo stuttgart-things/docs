@@ -41,5 +41,6 @@ Verifiziert gegen docs.kasten.io 9.0.12 (usage/protect, api/actions, install/sto
 - VBR als Ziel: ein Datamover-Pod pro Export lädt alle Volumes hoch; Block-Mode Pflicht.
 
 Nicht auf der Folie, aber gute Frage fürs Publikum: Wo laufen die temporären Pods/PVCs, wie viele parallel?
-→ ⚠️ prüfen (Doku nennt keinen Namespace explizit); live mit `kubectl get pvc,pod -A -w` während eines Exports zeigen.
+→ Im Testcluster geprüft (K10 9.0.12, 2026-12-15): temporäre Pods (copy-vol-data-*, data-mover-svc-*, create-repo-*, repo-access-*) und das Klon-PVC
+  (kanister-pvc-*, StorageClass der Quelle) laufen in kasten-io, nicht im App-Namespace. Live: `kubectl get pvc,pod -n kasten-io -w`.
 -->

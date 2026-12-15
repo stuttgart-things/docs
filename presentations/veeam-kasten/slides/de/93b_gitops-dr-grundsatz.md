@@ -31,8 +31,8 @@ Grundprinzip: Git ist die Quelle für den Soll-Zustand der Manifeste; Kasten lie
 
 Logical Backup (Blueprint, Szenario S3): App aus Git starten (leere DB, Schema ggf. von der App), dann RestoreAction mit
 dataOnly: true → Kanister-Restore-Phase spielt den Dump per pg_restore/psql ein.
-⚠️ prüfen: dataOnly mit reinem Blueprint-Backup (ohne PVC-Snapshot) im Testcluster – führt Kasten dabei die
-restore-Action des Blueprints aus? Alternative: Restore mit includeResources-Filter auf das Blueprint-Artefakt.
+Im Testcluster geprüft (K10 9.0.12, 2026-12-15): dataOnly mit reinem Blueprint-Backup (PVC per Filter ausgeschlossen) funktioniert – Kasten startet den
+Workload neu, die restore-Action des Blueprints spielt den Dump ein (gelöschte Tabelle wieder da).
 
 Volume-Snapshot: Kasten befüllt kein bestehendes PVC – es legt eins aus dem Snapshot/Export an (bzw. löscht und erstellt
 neu bei dataOnly, Docs: "Data-Only Restore follows delete and restore from backup approach for the PVCs").

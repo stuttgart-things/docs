@@ -68,10 +68,9 @@ Verified against docs.kasten.io 9.0.12 (api/transformsets, api/transforms):
 - test without value/regex = element exists. If test fails, the rest of THIS transform document is skipped,
   the next one continues. Other errors (e.g. replace on a non-existent path) ⇒ restore fails.
   Hence test before replace for optional fields (a Route without spec.host gets a generated host).
-- ⚠️ verify: subject with group only (apps) – the docs require "at least one resource specified"/"at least one filter";
-  the examples always use resource. If in doubt, one transform per type (deployments, statefulsets).
-- ⚠️ verify: wildcard path with replace on containers without a match – per docs "replace … operate only on path string
-  elements that match the regular expression"; verify with "Test operation" in the dashboard.
+- Verified in the test cluster (K10 9.0.12, 2026-12-15): subject with group only (apps), without resource, is valid and applies to Deployments (image rewritten).
+- Verified in the test cluster (K10 9.0.12, 2026-12-15): replace with a wildcard path without a match (/spec/template/spec/containers/*/workingDir, unset) is
+  skipped without error – the restore completes. In RestoreAction.spec.transforms a transformSetRef also needs json: [].
 - Limits (usage/restore): changing the PVC size via transform is not supported; owner references are lost
   if a transform changes the name to generateName.
 - Dashboard: Transform Sets page with "Test operation"/"Test all operations" against sample resources and import from

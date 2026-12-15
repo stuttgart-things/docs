@@ -65,8 +65,7 @@ Verified against docs.kasten.io 9.0.12 (operating/monitoring, operating/monitori
   alert rule KastenBackupJobsWithFailures. profiles_count/policies_count verbatim from "Status Metrics".
   export_storage_size_bytes{type=logical|physical}: "deduplication ratio is calculated by logical / physical".
   All queries syntax-checked with promql-parser.
-- More useful ones: compliance_count (states NotCompliant/Unmanaged; ⚠️ verify: label name "state" – only documented
-  for mc_compliance_count), metering_license_compliance_status (1 = compliant), jobs_duration,
+- More useful ones: compliance_count (label state = Compliant/NotCompliant/Unmanaged – confirmed in the test cluster), metering_license_compliance_status (1 = compliant), jobs_duration,
   repository_data_procedure_total{status!="success",operation="maintenance_full"} (failed repo maintenance),
   data_operation_* (throughput per PVC/StorageClass/profile).
 - Grafana: removed in 7.5.0 (release notes). grafana.dashboards.enabled → dashboards as ConfigMaps for the

@@ -46,7 +46,8 @@ Service-Klassen = je eine Policy pro Label-Wert (oder PolicyPreset + Policy, vor
   selector:
     matchLabels: { backup: hourly }
 Namespace-Labels sind in Policy-Selektoren nutzbar (Kasten matcht Labels des Namespace der App).
-⚠️ prüfen: Policy-Selektor matchLabels auf ein selbst gesetztes Namespace-Label (backup: hourly) im Testcluster verifizieren.
+Im Testcluster geprüft (K10 9.0.12, 2026-12-15): matchLabels auf ein selbst gesetztes Namespace-Label wählt den Namespace aus. Achtung: ein Restore-Klon
+übernimmt die Namespace-Labels der Quelle und fällt damit ebenfalls unter die Policy.
 
 Abgrenzung:
 - Plattform: Betrieb Kasten, Storage, Snapshot-Klassen, Location Profiles, Standard-Policies, Monitoring/Alerting,

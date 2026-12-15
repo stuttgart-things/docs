@@ -49,7 +49,8 @@ Verifiziert gegen docs.kasten.io 9.0.12 (usage/migration, api/policies, api/acti
 - receiveString: `kubectl get -n mysql exportactions.actions.kio.kasten.io <name> -ojsonpath="{.spec.receiveString}"`;
   nach Löschen der ExportAction nicht mehr abrufbar. Dashboard zeigt den String beim Anlegen der Export-Policy.
   Label k10.kasten.io/policyName auf policy-erzeugten ExportActions laut api/actions dokumentiert.
-  ⚠️ prüfen: ob der String pro Policy konstant bleibt.
+  Im Testcluster geprüft (K10 9.0.12, 2026-12-15): der String bleibt pro Export-Policy konstant (alle ExportActions identisch) und steht auch in der Policy
+  selbst: spec.actions[export].exportParameters.receiveString.
 - Import-Policy: action import mit importParameters {profile, receiveString}; frequency = wie oft der Speicher auf neue
   Daten geprüft wird (mehrere RPs pro Lauf möglich). Optionale action restore mit restoreParameters: dataOnly,
   volumeClones, restoreClusterResources, filters, transforms (inline oder transformSetRef), targetNamespace (Default:
