@@ -93,20 +93,20 @@ dagger call -m github.com/stuttgart-things/dagger/slidev export \
 | Thema | Status |
 |-------|--------|
 | 00 Cover, Agenda, Kubernetes vs. OpenShift | ✅ |
-| 01 Architektur & Installation (Helm, Operator, Primer, Lizenz, Storage-Grundlagen) | ✅ |
-| 02 Location Profiles & Immutability | ✅ |
-| 03 Export & Datamover | ✅ |
-| 04 Policies & Policy-as-Code (inkl. GitOps: Argo CD + Flux) | ✅ |
+| 01 Architektur & Installation (Snapshot ≠ Backup, Ressourcen-Landkarte, Helm, Operator, Primer, Lizenz, Storage-Grundlagen, NFS ohne Snapshots) | ✅ |
+| 02 Location Profiles & Immutability (inkl. Ransomware-Szenario, S3 on-prem, Veeam Repository) | ✅ |
+| 03 Export & Datamover (inkl. PVC-Daten: crash- vs. app-konsistent, Platz) | ✅ |
+| 04 Policies & Policy-as-Code (Retention/GFS, Ad-hoc per On-Demand-Policy, Plattform vs. App-Team, GitOps: Argo CD + Flux) | ✅ |
 | 05 Kanister & Blueprints | ✅ |
 | 06 BlueprintBindings | ✅ |
-| 07 Restore | ✅ |
+| 07 Restore (inkl. Fallen beim Restore in neuen Namespace) | ✅ |
 | 08 Transforms | ✅ |
-| 09 DR & Multi-Cluster | ✅ |
-| 10 Betrieb (Monitoring, UWM-Alerts, Reports, Troubleshooting) | ✅ |
+| 09 DR & Multi-Cluster (inkl. GitOps-DR mit Flux und Argo CD) | ✅ |
+| 10 Betrieb (Monitoring, Export-Alerts, UWM-Alerts, Reports, Troubleshooting, Restore-Tests, Werkzeuge) | ✅ |
 | 11 Praxis-Szenarien (Ressourcen ohne PVC, Granular Restore, PostgreSQL-Blueprint, Vault-Raft-Blueprint) | ✅ |
-| Abschluss: Q&A + Links | ✅ |
+| Fazit: 15 Top-Tipps · Abschluss: Q&A + Links | ✅ |
 | Anhang: Glossar – alle 44 Kinds aus 11 API-Gruppen + Begriffe, mit Mini-Beispielen (aus `glossar.py`) | ✅ |
 
-Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand (70 Folien je Sprache, komplett gerendert und auf Überläufe geprüft).
+Versionsstand: Veeam Kasten 9.0.12 – Snippets gegen docs.kasten.io 9.0.12, das Helm-Chart 9.0.12 und das zertifizierte OpenShift-Operator-Bundle (Channel `stable`) geprüft. Beide Sprachen auf gleichem Stand (88 Folien je Sprache, komplett gerendert und auf Überläufe geprüft).
 Die Szenarien in Thema 11 sind im Lab getestet; die Manifeste liegen in [`stuttgart-things/platform-engineering-showcase/kasten`](https://github.com/stuttgart-things/platform-engineering-showcase/tree/main/kasten).
 Offene Prüfpunkte für den Kundentermin: [`OFFENE-PUNKTE.md`](./OFFENE-PUNKTE.md).
