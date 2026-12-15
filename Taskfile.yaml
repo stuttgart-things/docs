@@ -33,6 +33,53 @@ tasks:
       presentation:
         sh: gum choose $(basename -a {{ .dir }}/*/ | grep -v '^tests$')
 
+  serve-slidev:
+    desc: Serve a Slidev deck via Dagger (optional DECK=veeam-kasten SLIDES=slides.en.md PORT=3031)
+    cmds:
+      - |
+        cd {{ .dir }}/{{ .presentation }}
+        RUN="dagger call -m {{ .daggerModule }} serve \
+          --slides ./{{ .slides }} --style ./style.css --extras . --addons @slidev/types \
+          --port {{ .port }} up --progress plain"
+        echo "▶ {{ .presentation }}/{{ .slides }} → http://$(hostname -f):{{ .port }}/"
+        if command -v entr >/dev/null; then
+          find . -type f -not -path './node_modules/*' | entr -r sh -c "$RUN"
+        else
+          sh -c "$RUN"
+        fi
+    interactive: true
+    vars:
+      daggerModule: github.com/stuttgart-things/dagger/slidev
+      dir: presentations
+      port: '{{ .PORT | default "3030" }}'
+      presentation:
+        sh: '{{ if .DECK }}echo {{ .DECK }}{{ else }}gum choose --header "Deck" $(cd {{ .dir }} && ls -d */slides.md | xargs -n1 dirname){{ end }}'
+      slides:
+        sh: '{{ if .SLIDES }}echo {{ .SLIDES }}{{ else }}cd {{ .dir }}/{{ .presentation }} && ls slides*.md | gum choose --select-if-one --header "Sprache"{{ end }}'
+
+  export-slidev:
+    desc: Export a Slidev deck as PDF to <deck>-<lang>.pdf in the repo root (optional DECK=… SLIDES=…)
+    cmds:
+      - |
+        OUT=/tmp/slidev-export/{{ .presentation }}-{{ .lang }}
+        rm -rf "$OUT"
+        cd {{ .dir }}/{{ .presentation }}
+        dagger call -m {{ .daggerModule }} export \
+          --slides ./{{ .slides }} --style ./style.css --extras . --addons @slidev/types \
+          export --path "$OUT" --progress plain
+        cp "$OUT/slides-export.pdf" "{{ .ROOT_DIR }}/{{ .presentation }}-{{ .lang }}.pdf"
+        echo "✔ {{ .presentation }}-{{ .lang }}.pdf"
+    interactive: true
+    vars:
+      daggerModule: github.com/stuttgart-things/dagger/slidev
+      dir: presentations
+      presentation:
+        sh: '{{ if .DECK }}echo {{ .DECK }}{{ else }}gum choose --header "Deck" $(cd {{ .dir }} && ls -d */slides.md | xargs -n1 dirname){{ end }}'
+      slides:
+        sh: '{{ if .SLIDES }}echo {{ .SLIDES }}{{ else }}cd {{ .dir }}/{{ .presentation }} && ls slides*.md | gum choose --select-if-one --header "Sprache"{{ end }}'
+      lang:
+        sh: f={{ .slides }}; l=${f#slides}; l=${l%.md}; echo ${l#.} | sed 's/^$/de/'
+
   lint-repository:
     desc: Lint repository using Dagger blueprint function
     cmds:

@@ -50,6 +50,14 @@ Die Folien `slides/de|en/130–140_*glossar*` werden von `glossar.py` erzeugt �
 | `<ul class="tips">` | 2–4 Stolperfallen / Best Practices unter dem Snippet |
 | `⚠️ prüfen` / `⚠️ verify` | in den Speaker Notes: nicht gegen die offizielle Doku verifiziert – gesammelt in [`OFFENE-PUNKTE.md`](./OFFENE-PUNKTE.md) |
 
+## Per Task (Repo-Root)
+
+```bash
+task serve-slidev                                         # Deck + Sprache per gum wählen, Port 3030
+task serve-slidev DECK=veeam-kasten SLIDES=slides.en.md PORT=3031
+task export-slidev DECK=veeam-kasten SLIDES=slides.md     # → ./veeam-kasten-de.pdf
+```
+
 ## Live-Dev-Server
 
 Serviert das Deck auf <http://localhost:3030> mit Hot-Reload:
